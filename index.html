@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SVG Scrapper | Search, Extract &amp; Download SVG Icons</title>
-  <meta name="description" content="Search 334k+ SVG icons across Iconify collections, preview and customize them, copy SVG path data, and download individual icons or ZIP bundles." />
+  <meta name="description" content="Search 334k+ Iconify icons and 417 Iranian brand logos, preview and customize SVGs, copy path data, and download individual icons or ZIP bundles." />
   <meta name="keywords" content="SVG icon downloader, SVG path extractor, Iconify icons, allsvgicons, SVG scraper, icon collections, SVG ZIP download" />
   <meta name="author" content="Soheil Aghayani" />
   <meta name="application-name" content="SVG Scrapper" />
@@ -27,6 +27,7 @@
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="apple-touch-icon" href="./icon-512.png" />
   <link rel="preconnect" href="https://api.iconify.design" />
+  <link rel="preconnect" href="https://farsifyui.ir" crossorigin />
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
   <link rel="canonical" href="https://soheil-aghayani.github.io/svg-scrapper/" />
   <link rel="stylesheet" href="./style.css" />
@@ -132,6 +133,10 @@
             <option value="token-branded">Web3 Icons Branded (4,077)</option>
           </optgroup>
 
+          <optgroup label="Iranian Brand Logos">
+            <option value="farsify-logos">Iranian Logos · Farsify (417)</option>
+          </optgroup>
+
           <optgroup label="Emojis & Gaming">
             <option value="openmoji">OpenMoji Emojis (4,544)</option>
             <option value="twemoji">Twitter Emoji (3,988)</option>
@@ -164,6 +169,30 @@
           </svg>
           Search / Load
         </button>
+      </div>
+
+      <div id="farsifyOptions" class="farsify-options" hidden>
+        <label class="farsify-control">
+          <span>Brand category</span>
+          <select id="farsifyCategorySelect" class="preset-select" aria-label="Filter Iranian logos by category">
+            <option value="all">All categories</option>
+          </select>
+        </label>
+        <label class="farsify-control">
+          <span>Logo version</span>
+          <select id="farsifyVariantSelect" class="preset-select" aria-label="Choose logo color variant">
+            <option value="color">Color</option>
+            <option value="mono">Monochrome</option>
+          </select>
+        </label>
+        <div class="farsify-source-note">
+          <span>Previews keep source colors; color and size changes apply to exports. Each logo remains with its brand owner.</span>
+          <div>
+            <a href="https://farsifyui.ir/logos" target="_blank" rel="noopener noreferrer">Farsify catalog</a>
+            <span aria-hidden="true"> · </span>
+            <a href="https://farsifyui.ir/terms" target="_blank" rel="noopener noreferrer">Usage terms</a>
+          </div>
+        </div>
       </div>
 
       <!-- Action Toolbar -->

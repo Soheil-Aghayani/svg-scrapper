@@ -8,11 +8,17 @@ const state = {
   currentSize: '32',
   activeFormat: 'svg',
   isLoading: false,
+  farsifyCatalog: null,
+  farsifyVariant: 'color',
+  farsifyCategory: 'all',
 };
 
 // DOM References
 const urlInput = document.getElementById('urlInput');
 const presetSelect = document.getElementById('presetSelect');
+const farsifyOptions = document.getElementById('farsifyOptions');
+const farsifyCategorySelect = document.getElementById('farsifyCategorySelect');
+const farsifyVariantSelect = document.getElementById('farsifyVariantSelect');
 const loadBtn = document.getElementById('loadBtn');
 const filterInput = document.getElementById('filterInput');
 const colorPickerBtn = document.getElementById('colorPickerBtn');
@@ -32,6 +38,7 @@ const gridContainer = document.getElementById('gridContainer');
 const statusText = document.getElementById('statusText');
 const selectedCountText = document.getElementById('selectedCountText');
 const toastContainer = document.getElementById('toastContainer');
+const FARSIFY_SVG_BASE_URL = 'https://farsifyui.ir/brand-logos';
 
 // Modal DOM References
 const codeModalOverlay = document.getElementById('codeModalOverlay');
@@ -183,7 +190,7 @@ function svgToTailwind(svgText) {
 function getFormattedCode(icon, format) {
   if (!icon || !icon.svgText) return '';
   const styledSvg = applySvgStyles(icon.svgText, state.currentColor, state.currentSize);
-  const name = icon.shortName || icon.name || 'icon';
+  const name = icon.codeName || icon.shortName || icon.name || 'icon';
   switch (format) {
     case 'react':
       return svgToReactJsx(styledSvg, name);
@@ -232,20 +239,25 @@ function copyIconSvgCode(icon) {
   copyFormattedCode(icon, state.activeFormat);
 }
 
+function getIconFileName(icon, includePackPrefix = false) {
+  const rawName = icon?.codeName || icon?.shortName || icon?.name || 'icon';
+  let cleanName = rawName.replace(/[^a-zA-Z0-9_-]/g, '_').replace(/_+/g, '_').replace(/^_|_$/g, '') || 'icon';
+  const packPrefix = includePackPrefix
+    ? String(icon?.packPrefix || '').replace(/[^a-zA-Z0-9_-]/g, '_')
+    : '';
+  if (packPrefix && !cleanName.startsWith(`${packPrefix}_`)) {
+    cleanName = `${packPrefix}_${cleanName}`;
+  }
+  return cleanName.endsWith('.svg') ? cleanName : `${cleanName}.svg`;
+}
+
 // Download a single SVG file directly to disk
 function downloadSingleSvg(icon) {
   if (!icon || !icon.svgText) return;
   
   const styledSvg = applySvgStyles(icon.svgText, state.currentColor, state.currentSize);
   
-  let rawName = icon.shortName || icon.name || 'icon';
-  let cleanName = rawName.replace(/[^a-zA-Z0-9_-]/g, '_').replace(/_+/g, '_').replace(/^_|_$/g, '');
-  if (icon.packPrefix && !cleanName.startsWith(icon.packPrefix)) {
-    cleanName = `${icon.packPrefix}_${cleanName}`;
-  }
-  if (!cleanName.endsWith('.svg')) {
-    cleanName += '.svg';
-  }
+  const cleanName = getIconFileName(icon, true);
 
   const encodedSvg = encodeURIComponent(styledSvg);
   const dataUri = `data:image/svg+xml;charset=utf-8,${encodedSvg}`;
@@ -264,6 +276,20 @@ function downloadSingleSvg(icon) {
 function parseInput(inputVal) {
   if (!inputVal) return { type: 'empty' };
   let str = inputVal.trim();
+
+  try {
+    const sourceUrl = new URL(str.startsWith('http') ? str : `https://${str}`);
+    const farsifyLogoMatch = sourceUrl.pathname.match(/^\/brand-logos\/(color|mono)\/([a-z0-9-]+)\.svg$/i);
+    if (sourceUrl.hostname.toLowerCase() === 'farsifyui.ir' && farsifyLogoMatch) {
+      return {
+        type: 'farsify-logo',
+        variant: farsifyLogoMatch[1].toLowerCase(),
+        slug: farsifyLogoMatch[2].toLowerCase(),
+      };
+    }
+  } catch {
+    // Continue parsing supported search terms and legacy collection URLs.
+  }
   
   if (str.toLowerCase().includes('allsvgicons.com/search') || str.includes('?q=')) {
     try {
@@ -348,6 +374,186 @@ function extractPaths(svgText) {
   } catch (e) {
     return [];
   }
+}
+
+function normalizeSearchText(value) {
+  return String(value || '')
+    .normalize('NFKC')
+    .replace(/[\u200c\u200f\u0640\s]+/g, ' ')
+    .replace(/ك/g, 'ک')
+    .replace(/ي/g, 'ی')
+    .trim()
+    .toLocaleLowerCase('fa');
+}
+
+function escapeHtml(value) {
+  return String(value || '').replace(/[&<>"']/g, character => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  })[character]);
+}
+
+async function loadFarsifyCatalog() {
+  if (state.farsifyCatalog) return state.farsifyCatalog;
+
+  const catalogUrl = new URL('./farsify-logos.json', document.baseURI);
+  const response = await fetch(catalogUrl);
+  if (!response.ok) throw new Error(`Farsify catalog request failed (${response.status}).`);
+
+  const catalog = await response.json();
+  if (!Array.isArray(catalog.logos) || !Array.isArray(catalog.categories)) {
+    throw new Error('Farsify catalog has an unexpected format.');
+  }
+
+  state.farsifyCatalog = catalog;
+  if (farsifyCategorySelect && farsifyCategorySelect.options.length <= 1) {
+    catalog.categories.forEach(category => {
+      const option = document.createElement('option');
+      option.value = category.id;
+      option.textContent = `${category.label} (${category.count})`;
+      option.lang = 'fa';
+      farsifyCategorySelect.appendChild(option);
+    });
+  }
+  return catalog;
+}
+
+async function loadFarsifyLogos(query = '') {
+  state.isLoading = true;
+  state.packName = `farsify-${state.farsifyVariant}`;
+  gridContainer.innerHTML = `
+    <div class="state-container">
+      <div class="spinner"></div>
+      <div class="state-title">Loading Iranian brand logos...</div>
+      <div class="state-desc">Reading the Farsify catalog. SVGs load only when previewed or selected.</div>
+    </div>
+  `;
+  statusText.textContent = 'Loading the Farsify logo catalog...';
+
+  try {
+    const catalog = await loadFarsifyCatalog();
+    const normalizedQuery = normalizeSearchText(query);
+    const previouslySelected = new Set(state.icons.filter(icon => icon.selected).map(icon => icon.slug));
+    const categoryFilter = state.farsifyCategory;
+    const icons = catalog.logos
+      .filter(logo => categoryFilter === 'all' || logo.category === categoryFilter)
+      .filter(logo => {
+        if (!normalizedQuery) return true;
+        const searchableText = normalizeSearchText(`${logo.name} ${logo.slug} ${logo.categoryLabel}`);
+        return searchableText.includes(normalizedQuery);
+      })
+      .sort((a, b) => a.name.localeCompare(b.name, 'fa'))
+      .map(logo => ({
+        name: logo.slug,
+        shortName: logo.name,
+        codeName: logo.slug,
+        slug: logo.slug,
+        category: logo.category,
+        categoryLabel: logo.categoryLabel,
+        packPrefix: `farsify-${state.farsifyVariant}`,
+        variant: state.farsifyVariant,
+        svgUrl: `${FARSIFY_SVG_BASE_URL}/${state.farsifyVariant}/${encodeURIComponent(logo.slug)}.svg`,
+        svgText: '',
+        paths: [],
+        selected: previouslySelected.has(logo.slug),
+      }));
+
+    state.icons = icons;
+    state.filteredIcons = [...icons];
+    state.isLoading = false;
+    renderGrid();
+    statusText.textContent = `Loaded ${icons.length} of ${catalog.logoCount} Iranian logos from Farsify.`;
+  } catch (error) {
+    state.isLoading = false;
+    gridContainer.innerHTML = `
+      <div class="state-container">
+        <div class="state-title">Unable to Load Iranian Logos</div>
+        <div class="state-desc">${escapeHtml(error.message || 'Network error occurred.')}</div>
+      </div>
+    `;
+    statusText.textContent = 'Error loading the Farsify logo catalog.';
+  }
+}
+
+function sanitizeRemoteSvg(svgText) {
+  const parser = new DOMParser();
+  const doc = parser.parseFromString(svgText, 'image/svg+xml');
+  const svg = doc.documentElement;
+  if (doc.querySelector('parsererror') || svg.localName !== 'svg') {
+    throw new Error('The logo source did not return valid SVG.');
+  }
+  if (svg.querySelector('script, foreignObject, iframe, object, embed')) {
+    throw new Error('The logo SVG contains active content and was rejected.');
+  }
+
+  [svg, ...svg.querySelectorAll('*')].forEach(element => {
+    [...element.attributes].forEach(attribute => {
+      const name = attribute.name.toLowerCase();
+      const value = attribute.value.trim();
+      if (name.startsWith('on') || /javascript:/i.test(value)) {
+        element.removeAttribute(attribute.name);
+      } else if ((name === 'href' || name.endsWith(':href')) && value && !value.startsWith('#')) {
+        element.removeAttribute(attribute.name);
+      } else if (name === 'style' && /url\(\s*["']?(?!#)/i.test(value)) {
+        element.removeAttribute(attribute.name);
+      }
+    });
+  });
+
+  doc.querySelectorAll('style').forEach(style => {
+    if (/@import|url\(\s*["']?(?!#)/i.test(style.textContent || '')) style.remove();
+  });
+  return new XMLSerializer().serializeToString(svg);
+}
+
+async function ensureIconSvg(icon) {
+  if (!icon) throw new Error('No icon was selected.');
+  if (icon.svgText) return icon.svgText;
+  if (!icon.svgUrl) throw new Error('The selected icon has no SVG source.');
+  if (icon.svgPromise) return icon.svgPromise;
+
+  const url = new URL(icon.svgUrl);
+  if (url.origin !== 'https://farsifyui.ir' || !/^\/brand-logos\/(color|mono)\/[a-z0-9-]+\.svg$/.test(url.pathname)) {
+    throw new Error('The logo URL is outside the trusted Farsify asset path.');
+  }
+
+  icon.svgPromise = (async () => {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error(`Logo request failed (${response.status}).`);
+    icon.svgText = sanitizeRemoteSvg(await response.text());
+    icon.paths = extractPaths(icon.svgText);
+    return icon.svgText;
+  })();
+
+  try {
+    return await icon.svgPromise;
+  } finally {
+    delete icon.svgPromise;
+  }
+}
+
+async function runWithLoadedSvg(icon, action) {
+  try {
+    await ensureIconSvg(icon);
+    action();
+  } catch (error) {
+    showToast(`Could not load SVG: ${error.message || 'network error'}`, 'error');
+  }
+}
+
+async function ensureIconsLoaded(icons, concurrency = 6) {
+  let nextIndex = 0;
+  const workerCount = Math.min(concurrency, icons.length);
+  const workers = Array.from({ length: workerCount }, async () => {
+    while (nextIndex < icons.length) {
+      const icon = icons[nextIndex++];
+      await ensureIconSvg(icon);
+    }
+  });
+  await Promise.all(workers);
 }
 
 // Search Specifically Within a Single Collection Pack (e.g. 'arrow' inside 'lucide')
@@ -610,8 +816,23 @@ function handleSearchAndLoad() {
   const query = urlInput.value.trim();
   const selectedPack = presetSelect.value;
 
-  // 1. If input is an explicit allsvgicons.com URL:
   const parsed = parseInput(query);
+  if (parsed.type === 'farsify-logo') {
+    state.farsifyVariant = parsed.variant;
+    state.farsifyCategory = 'all';
+    if (farsifyVariantSelect) farsifyVariantSelect.value = parsed.variant;
+    if (farsifyCategorySelect) farsifyCategorySelect.value = 'all';
+    if (farsifyOptions) farsifyOptions.hidden = false;
+    presetSelect.value = 'farsify-logos';
+    urlInput.value = parsed.slug;
+    return loadFarsifyLogos(parsed.slug);
+  }
+
+  if (selectedPack === 'farsify-logos') {
+    return loadFarsifyLogos(query);
+  }
+
+  // 1. If input is an explicit allsvgicons.com URL:
   if (parsed.type === 'pack' && query.toLowerCase().includes('allsvgicons.com/pack/')) {
     return fetchCollection(parsed.prefix);
   }
@@ -660,9 +881,17 @@ function renderGrid() {
 
     const styledSvg = applySvgStyles(icon.svgText, state.currentColor, state.currentSize);
     const isGlobalSearch = state.packName.startsWith('Search:') || state.packName.startsWith('Global');
-    const badgeMarkup = (isGlobalSearch && icon.packPrefix) 
-      ? `<div class="icon-card-badge" title="Collection: ${icon.packPrefix}">${icon.packPrefix}</div>` 
+    const categoryBadge = icon.categoryLabel
+      ? `<div class="icon-card-badge farsify-category-badge" dir="rtl" lang="fa" title="${escapeHtml(icon.categoryLabel)}">${escapeHtml(icon.categoryLabel)}</div>`
       : '';
+    const badgeMarkup = categoryBadge || ((isGlobalSearch && icon.packPrefix)
+      ? `<div class="icon-card-badge" title="Collection: ${escapeHtml(icon.packPrefix)}">${escapeHtml(icon.packPrefix)}</div>`
+      : '');
+    const cardName = escapeHtml(icon.shortName || icon.name || 'Icon');
+    const cardTitle = escapeHtml(icon.slug || icon.name || 'Icon');
+    const previewMarkup = icon.svgUrl
+      ? `<img class="brand-svg-preview ${icon.variant === 'mono' ? 'is-mono' : ''}" src="${escapeHtml(icon.svgUrl)}" loading="lazy" decoding="async" alt="${cardName}" lang="fa" />`
+      : styledSvg;
 
     const inBasket = isIconInBasket(icon);
 
@@ -695,8 +924,8 @@ function renderGrid() {
           </svg>
         </button>
       </div>
-      <div class="icon-preview">${styledSvg}</div>
-      <div class="icon-name" title="${icon.shortName || icon.name}">${icon.shortName || icon.name}</div>
+      <div class="icon-preview">${previewMarkup}</div>
+      <div class="icon-name ${icon.categoryLabel ? 'farsify-icon-name' : ''}" dir="${icon.categoryLabel ? 'rtl' : 'ltr'}" ${icon.categoryLabel ? 'lang="fa"' : ''} title="${cardTitle}">${cardName}</div>
       <div class="card-copied-indicator">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="20 6 9 17 4 12"></polyline>
@@ -708,9 +937,11 @@ function renderGrid() {
     // Click anywhere on card body to 1-Click Copy in active format!
     card.addEventListener('click', (e) => {
       if (e.target.closest('.card-action-btn') || e.target.closest('.icon-card-check')) return;
-      copyFormattedCode(icon, state.activeFormat);
-      card.classList.add('just-copied');
-      setTimeout(() => card.classList.remove('just-copied'), 650);
+      void runWithLoadedSvg(icon, () => {
+        copyFormattedCode(icon, state.activeFormat);
+        card.classList.add('just-copied');
+        setTimeout(() => card.classList.remove('just-copied'), 650);
+      });
     });
 
     // Checkbox toggle
@@ -726,21 +957,25 @@ function renderGrid() {
     const basketBtn = card.querySelector('.basket-btn');
     basketBtn.addEventListener('click', (e) => {
       e.stopPropagation();
-      toggleBasket(icon);
+      if (isIconInBasket(icon)) {
+        toggleBasket(icon);
+      } else {
+        void runWithLoadedSvg(icon, () => toggleBasket(icon));
+      }
     });
 
     // Inspect & Code modal trigger
     const inspectBtn = card.querySelector('.inspect-btn');
     inspectBtn.addEventListener('click', (e) => {
       e.stopPropagation();
-      openCodeModal(icon);
+      void runWithLoadedSvg(icon, () => openCodeModal(icon));
     });
 
     // Download SVG trigger
     const downloadBtn = card.querySelector('.download-btn');
     downloadBtn.addEventListener('click', (e) => {
       e.stopPropagation();
-      downloadSingleSvg(icon);
+      void runWithLoadedSvg(icon, () => downloadSingleSvg(icon));
     });
 
     fragment.appendChild(card);
@@ -798,6 +1033,12 @@ presetSelect.addEventListener('change', () => {
   const selectedPack = presetSelect.value;
   const query = urlInput.value.trim();
 
+  if (farsifyOptions) farsifyOptions.hidden = selectedPack !== 'farsify-logos';
+  if (selectedPack === 'farsify-logos') {
+    loadFarsifyLogos(query);
+    return;
+  }
+
   if (query && selectedPack) {
     fetchSearchInCollection(query, selectedPack);
   } else if (selectedPack) {
@@ -807,6 +1048,20 @@ presetSelect.addEventListener('change', () => {
   }
 });
 
+if (farsifyCategorySelect) {
+  farsifyCategorySelect.addEventListener('change', () => {
+    state.farsifyCategory = farsifyCategorySelect.value;
+    if (presetSelect.value === 'farsify-logos') loadFarsifyLogos(urlInput.value.trim());
+  });
+}
+
+if (farsifyVariantSelect) {
+  farsifyVariantSelect.addEventListener('change', () => {
+    state.farsifyVariant = farsifyVariantSelect.value === 'mono' ? 'mono' : 'color';
+    if (presetSelect.value === 'farsify-logos') loadFarsifyLogos(urlInput.value.trim());
+  });
+}
+
 urlInput.addEventListener('keydown', (e) => {
   if (e.key === 'Enter') {
     handleSearchAndLoad();
@@ -814,13 +1069,15 @@ urlInput.addEventListener('keydown', (e) => {
 });
 
 filterInput.addEventListener('input', () => {
-  const query = filterInput.value.trim().toLowerCase();
+  const query = normalizeSearchText(filterInput.value);
   if (!query) {
     state.filteredIcons = [...state.icons];
   } else {
     state.filteredIcons = state.icons.filter(i => 
-      i.name.toLowerCase().includes(query) || 
-      (i.packPrefix && i.packPrefix.toLowerCase().includes(query))
+      normalizeSearchText(i.name).includes(query) ||
+      normalizeSearchText(i.shortName).includes(query) ||
+      normalizeSearchText(i.categoryLabel).includes(query) ||
+      (i.packPrefix && normalizeSearchText(i.packPrefix).includes(query))
     );
   }
   renderGrid();
@@ -1062,6 +1319,7 @@ function addToBasket(icon) {
     id,
     name: icon.name || icon.shortName,
     shortName: icon.shortName || icon.name,
+    codeName: icon.codeName || icon.name || icon.shortName,
     packPrefix: icon.packPrefix || state.packName,
     svgText: icon.svgText,
     paths: icon.paths || []
@@ -1093,10 +1351,17 @@ function toggleBasket(icon) {
   }
 }
 
-function addSelectedToBasket() {
+async function addSelectedToBasket() {
   const selected = state.icons.filter(i => i.selected);
   if (selected.length === 0) {
     showToast('No icons currently selected. Check icons or click Select All.', 'error');
+    return;
+  }
+
+  try {
+    await ensureIconsLoaded(selected);
+  } catch (error) {
+    showToast(`Could not load selected SVGs: ${error.message || 'network error'}`, 'error');
     return;
   }
 
@@ -1108,6 +1373,7 @@ function addSelectedToBasket() {
         id,
         name: icon.name || icon.shortName,
         shortName: icon.shortName || icon.name,
+        codeName: icon.codeName || icon.name || icon.shortName,
         packPrefix: icon.packPrefix || state.packName,
         svgText: icon.svgText,
         paths: icon.paths || []
@@ -1222,7 +1488,7 @@ function generateReactBundle(basketIcons, isTypeScript = true) {
 
   const usedNames = new Set();
   const components = basketIcons.map(icon => {
-    let name = toPascalCase(icon.shortName || icon.name);
+    let name = toPascalCase(icon.codeName || icon.shortName || icon.name);
     let uniqueName = name;
     let counter = 2;
     while (usedNames.has(uniqueName)) {
@@ -1270,7 +1536,7 @@ function generateVueBundle(basketIcons) {
   if (!basketIcons || basketIcons.length === 0) return '// Project Basket is empty';
   const usedNames = new Set();
   const components = basketIcons.map(icon => {
-    let name = toPascalCase(icon.shortName || icon.name);
+    let name = toPascalCase(icon.codeName || icon.shortName || icon.name);
     let uniqueName = name;
     let counter = 2;
     while (usedNames.has(uniqueName)) {
@@ -1295,7 +1561,7 @@ function generateVueBundle(basketIcons) {
 function generateSvgSprite(basketIcons) {
   if (!basketIcons || basketIcons.length === 0) return '<!-- Project Basket is empty -->';
   const symbols = basketIcons.map(icon => {
-    const cleanId = (icon.shortName || icon.name).replace(/[^a-zA-Z0-9_-]/g, '-').toLowerCase();
+    const cleanId = getIconFileName(icon, true).replace(/\.svg$/i, '').replace(/[^a-zA-Z0-9_-]/g, '-').toLowerCase();
     const id = `icon-${cleanId}`;
     const vbMatch = (icon.svgText || '').match(/viewBox="([^"]*)"/i);
     const viewBox = vbMatch ? vbMatch[1] : '0 0 24 24';
@@ -1312,7 +1578,9 @@ function generateSvgSprite(basketIcons) {
 function generateJsonPaths(basketIcons) {
   const mapping = {};
   basketIcons.forEach(icon => {
-    const key = icon.shortName || icon.name;
+    const key = icon.packPrefix?.startsWith('farsify-')
+      ? `${icon.packPrefix}:${icon.name || icon.shortName}`
+      : icon.shortName || icon.name;
     mapping[key] = icon.paths && icon.paths.length > 0 ? icon.paths.join(' ') : '';
   });
   return JSON.stringify(mapping, null, 2);
@@ -1346,9 +1614,7 @@ async function downloadBasketZip() {
   const folder = zip.folder('project-icons');
   state.basket.forEach(icon => {
     const styledSvg = applySvgStyles(icon.svgText, state.currentColor, state.currentSize);
-    let fileName = (icon.shortName || icon.name || 'icon').replace(/[^a-zA-Z0-9_-]/g, '_');
-    if (!fileName.endsWith('.svg')) fileName += '.svg';
-    folder.file(fileName, styledSvg);
+    folder.file(getIconFileName(icon, true), styledSvg);
   });
   const content = await zip.generateAsync({ type: 'blob' });
   const a = document.createElement('a');
@@ -1518,12 +1784,19 @@ deselectAllBtn.addEventListener('click', () => {
 });
 
 // Copy Paths
-copyPathsBtn.addEventListener('click', () => {
+copyPathsBtn.addEventListener('click', async () => {
   const targetIcons = state.icons.filter(i => i.selected);
   const items = targetIcons.length > 0 ? targetIcons : state.filteredIcons;
 
   if (items.length === 0) {
     showToast('No icons available to copy paths', 'error');
+    return;
+  }
+
+  try {
+    await ensureIconsLoaded(items);
+  } catch (error) {
+    showToast(`Could not load SVG paths: ${error.message || 'network error'}`, 'error');
     return;
   }
 
@@ -1553,6 +1826,13 @@ downloadZipBtn.addEventListener('click', async () => {
     return;
   }
 
+  try {
+    await ensureIconsLoaded(items);
+  } catch (error) {
+    showToast(`Could not load SVG files: ${error.message || 'network error'}`, 'error');
+    return;
+  }
+
   showToast(`Compressing ${items.length} icons into ZIP...`, 'info');
 
   const zip = new zipClass();
@@ -1561,9 +1841,7 @@ downloadZipBtn.addEventListener('click', async () => {
 
   items.forEach(icon => {
     const styledSvg = applySvgStyles(icon.svgText, state.currentColor, state.currentSize);
-    let fileName = (icon.shortName || icon.name || 'icon').replace(/[^a-zA-Z0-9_-]/g, '_');
-    if (!fileName.endsWith('.svg')) fileName += '.svg';
-    folder.file(fileName, styledSvg);
+    folder.file(getIconFileName(icon), styledSvg);
   });
 
   const content = await zip.generateAsync({ type: 'blob' });

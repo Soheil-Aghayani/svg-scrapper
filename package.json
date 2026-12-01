@@ -2,11 +2,13 @@
   "name": "svg-scrapper",
   "private": true,
   "version": "1.0.0",
-  "description": "Search, preview, customize, extract, and batch-download SVG icons from Iconify collections and allsvgicons.com.",
+  "description": "Search, preview, customize, extract, and batch-download SVG icons from Iconify and Farsify Iranian-brand collections.",
   "keywords": [
     "svg",
     "icons",
     "iconify",
+    "farsify",
+    "iranian-brand-logos",
     "svg-downloader",
     "svg-scraper",
     "path-extractor",
@@ -16,7 +18,9 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "mcp:install": "npm --prefix mcp-server ci",
+    "mcp:setup:codex": "powershell -NoProfile -ExecutionPolicy Bypass -File mcp-server/setup-codex.ps1"
   },
   "dependencies": {
     "jszip": "^3.10.1"

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-SVG Scrapper & Extractor for allsvgicons.com
+SVG Scrapper & Extractor for Iconify collections
 Command-Line Interface Utility
 """
 
@@ -58,20 +58,15 @@ def fetch_icon_names(prefix):
         return []
 
 def download_single_svg(prefix, icon_name):
-    """Fetch raw SVG content for an icon."""
-    urls = [
-        f"https://i.allsvgicons.com/{prefix}/{icon_name}.svg",
-        f"https://api.iconify.design/{prefix}/{icon_name}.svg"
-    ]
-    for url in urls:
-        try:
-            req = urllib.request.Request(url, headers={'User-Agent': USER_AGENT})
-            with urllib.request.urlopen(req, timeout=10) as res:
-                content = res.read().decode('utf-8')
-                return icon_name, content
-        except Exception:
-            continue
-    return icon_name, None
+    """Fetch raw SVG content from Iconify's public API."""
+    url = f"https://api.iconify.design/{prefix}/{icon_name}.svg"
+    try:
+        req = urllib.request.Request(url, headers={'User-Agent': USER_AGENT})
+        with urllib.request.urlopen(req, timeout=10) as res:
+            content = res.read().decode('utf-8')
+            return icon_name, content
+    except Exception:
+        return icon_name, None
 
 def extract_path_d(svg_markup):
     """Extract d attribute strings from <path> elements."""
@@ -81,9 +76,9 @@ def extract_path_d(svg_markup):
     return matches
 
 def main():
-    parser = argparse.ArgumentParser(description="Extract & download SVG icons from allsvgicons.com")
-    parser.add_argument("--pack", "-p", help="Pack name or allsvgicons.com URL (e.g. lucide, circle-flags, https://allsvgicons.com/pack/lucide/)")
-    parser.add_argument("--url", "-u", help="Alias for --pack URL")
+    parser = argparse.ArgumentParser(description="Extract & download SVG icons from Iconify collections")
+    parser.add_argument("--pack", "-p", help="Iconify collection prefix or legacy AllSVGIcons URL alias (e.g. lucide, circle-flags)")
+    parser.add_argument("--url", "-u", help="Alias for --pack")
     parser.add_argument("--output", "-o", help="Output directory to save SVG files")
     parser.add_argument("--zip", "-z", help="Save downloaded SVGs to a ZIP archive (e.g. icons.zip)")
     parser.add_argument("--export-paths", help="Save extracted SVG path d attributes to a JSON file (e.g. paths.json)")
@@ -97,7 +92,7 @@ def main():
     if not input_val:
         print("Error: Please specify --pack or --url. Example:")
         print("  python svg_scraper.py --pack lucide --output ./lucide_icons")
-        print("  python svg_scraper.py --pack https://allsvgicons.com/collections/flags/ --zip flags.zip")
+        print("  python svg_scraper.py --pack circle-flags --zip flags.zip")
         sys.exit(1)
 
     prefix = parse_prefix_from_input(input_val)

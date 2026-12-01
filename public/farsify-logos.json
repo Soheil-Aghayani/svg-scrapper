@@ -1,0 +1,2617 @@
+{
+  "source": "https://farsifyui.ir/logos",
+  "terms": "https://farsifyui.ir/terms",
+  "updatedAt": "2026-12-02",
+  "logoCount": 417,
+  "categories": [
+    {
+      "id": "app",
+      "label": "اپلیکیشن‌ها",
+      "count": 5
+    },
+    {
+      "id": "isp",
+      "label": "اینترنت و اپراتور",
+      "count": 11
+    },
+    {
+      "id": "bank",
+      "label": "بانک‌ها",
+      "count": 44
+    },
+    {
+      "id": "insurance",
+      "label": "بیمه",
+      "count": 20
+    },
+    {
+      "id": "vod",
+      "label": "پخش ویدیو",
+      "count": 10
+    },
+    {
+      "id": "fashion",
+      "label": "پوشاک",
+      "count": 10
+    },
+    {
+      "id": "tv",
+      "label": "تلویزیون",
+      "count": 21
+    },
+    {
+      "id": "transportation",
+      "label": "حمل‌ونقل",
+      "count": 14
+    },
+    {
+      "id": "automobile",
+      "label": "خودرو",
+      "count": 8
+    },
+    {
+      "id": "food",
+      "label": "خوراکی و نوشیدنی",
+      "count": 48
+    },
+    {
+      "id": "university",
+      "label": "دانشگاه‌ها",
+      "count": 32
+    },
+    {
+      "id": "gateway",
+      "label": "درگاه پرداخت",
+      "count": 18
+    },
+    {
+      "id": "media",
+      "label": "رسانه",
+      "count": 16
+    },
+    {
+      "id": "organization",
+      "label": "سازمان‌ها و اداره‌ها",
+      "count": 34
+    },
+    {
+      "id": "social",
+      "label": "شبکه‌های اجتماعی",
+      "count": 8
+    },
+    {
+      "id": "detergent",
+      "label": "شوینده و بهداشتی",
+      "count": 15
+    },
+    {
+      "id": "store",
+      "label": "فروشگاه‌ها",
+      "count": 17
+    },
+    {
+      "id": "tech",
+      "label": "فناوری",
+      "count": 5
+    },
+    {
+      "id": "football",
+      "label": "فوتبال",
+      "count": 14
+    },
+    {
+      "id": "appliance",
+      "label": "لوازم خانگی",
+      "count": 18
+    },
+    {
+      "id": "website",
+      "label": "وب‌سایت‌ها",
+      "count": 49
+    }
+  ],
+  "logos": [
+    {
+      "slug": "app-anardooni",
+      "name": "اناردونی",
+      "category": "app",
+      "categoryLabel": "اپلیکیشن‌ها"
+    },
+    {
+      "slug": "app-bazar",
+      "name": "کافه‌بازار",
+      "category": "app",
+      "categoryLabel": "اپلیکیشن‌ها"
+    },
+    {
+      "slug": "app-i-apps",
+      "name": "ایرانی‌اپس",
+      "category": "app",
+      "categoryLabel": "اپلیکیشن‌ها"
+    },
+    {
+      "slug": "app-myket",
+      "name": "مایکت",
+      "category": "app",
+      "categoryLabel": "اپلیکیشن‌ها"
+    },
+    {
+      "slug": "app-sib-app",
+      "name": "سیب‌اپ",
+      "category": "app",
+      "categoryLabel": "اپلیکیشن‌ها"
+    },
+    {
+      "slug": "isp-asiatech",
+      "name": "آسیاتک",
+      "category": "isp",
+      "categoryLabel": "اینترنت و اپراتور"
+    },
+    {
+      "slug": "isp-hamrah-avval",
+      "name": "همراه اول",
+      "category": "isp",
+      "categoryLabel": "اینترنت و اپراتور"
+    },
+    {
+      "slug": "isp-hi-web",
+      "name": "های‌وب",
+      "category": "isp",
+      "categoryLabel": "اینترنت و اپراتور"
+    },
+    {
+      "slug": "isp-irancell",
+      "name": "ایرانسل",
+      "category": "isp",
+      "categoryLabel": "اینترنت و اپراتور"
+    },
+    {
+      "slug": "isp-mobin-net",
+      "name": "مبین‌نت",
+      "category": "isp",
+      "categoryLabel": "اینترنت و اپراتور"
+    },
+    {
+      "slug": "isp-pars-online",
+      "name": "پارس‌آنلاین",
+      "category": "isp",
+      "categoryLabel": "اینترنت و اپراتور"
+    },
+    {
+      "slug": "isp-pishgaman",
+      "name": "پیشگامان",
+      "category": "isp",
+      "categoryLabel": "اینترنت و اپراتور"
+    },
+    {
+      "slug": "isp-rightel",
+      "name": "رایتل",
+      "category": "isp",
+      "categoryLabel": "اینترنت و اپراتور"
+    },
+    {
+      "slug": "isp-sabanet",
+      "name": "صبانت",
+      "category": "isp",
+      "categoryLabel": "اینترنت و اپراتور"
+    },
+    {
+      "slug": "isp-shatel",
+      "name": "شاتل",
+      "category": "isp",
+      "categoryLabel": "اینترنت و اپراتور"
+    },
+    {
+      "slug": "isp-zitel",
+      "name": "زیتل",
+      "category": "isp",
+      "categoryLabel": "اینترنت و اپراتور"
+    },
+    {
+      "slug": "bank-ansar",
+      "name": "بانک انصار",
+      "category": "bank",
+      "categoryLabel": "بانک‌ها"
+    },
+    {
+      "slug": "bank-ayandeh",
+      "name": "بانک آینده",
+      "category": "bank",
+      "categoryLabel": "بانک‌ها"
+    },
+    {
+      "slug": "bank-bank-markazi",
+      "name": "بانک مرکزی",
+      "category": "bank",
+      "categoryLabel": "بانک‌ها"
+    },
+    {
+      "slug": "bank-bankino",
+      "name": "بانکینو",
+      "category": "bank",
+      "categoryLabel": "بانک‌ها"
+    },
+    {
+      "slug": "bank-blubank",
+      "name": "بلوبانک",
+      "category": "bank",
+      "categoryLabel": "بانک‌ها"
+    },
+    {
+      "slug": "bank-caspian",
+      "name": "بانک کاسپین",
+      "category": "bank",
+      "categoryLabel": "بانک‌ها"
+    },
+    {
+      "slug": "bank-dey",
+      "name": "بانک دی",
+      "category": "bank",
+      "categoryLabel": "بانک‌ها"
+    },
+    {
+      "slug": "bank-eghtesad-novin",
+      "name": "بانک اقتصاد نوین",
+      "category": "bank",
+      "categoryLabel": "بانک‌ها"
+    },
+    {
+      "slug": "bank-futurebank",
+      "name": "فیوچربانک",
+      "category": "bank",
+      "categoryLabel": "بانک‌ها"
+    },
+    {
+      "slug": "bank-gardeshgari",
+      "name": "بانک گردشگری",
+      "category": "bank",
+      "categoryLabel": "بانک‌ها"
+    },
+    {
+      "slug": "bank-ghavamin",
+      "name": "بانک قوامین",
+      "category": "bank",
+      "categoryLabel": "بانک‌ها"
+    },
+    {
+      "slug": "bank-hekmat",
+      "name": "بانک حکمت ایرانیان",
+      "category": "bank",
+      "categoryLabel": "بانک‌ها"
+    },
+    {
+      "slug": "bank-iran-europe",
+      "name": "بانک ایران و اروپا",
+      "category": "bank",
+      "categoryLabel": "بانک‌ها"
+    },
+    {
+      "slug": "bank-iran-venezuela",
+      "name": "بانک ایران و ونزوئلا",
+      "category": "bank",
+      "categoryLabel": "بانک‌ها"
+    },
+    {
+      "slug": "bank-iran-zamin",
+      "name": "بانک ایران‌زمین",
+      "category": "bank",
+      "categoryLabel": "بانک‌ها"
+    },
+    {
+      "slug": "bank-karafarin",
+      "name": "بانک کارآفرین",
+      "category": "bank",
+      "categoryLabel": "بانک‌ها"
+    },
+    {
+      "slug": "bank-keshavarzi",
+      "name": "بانک کشاورزی",
+      "category": "bank",
+      "categoryLabel": "بانک‌ها"
+    },
+    {
+      "slug": "bank-khavar-mianeh",
+      "name": "بانک خاورمیانه",
+      "category": "bank",
+      "categoryLabel": "بانک‌ها"
+    },
+    {
+      "slug": "bank-kosar",
+      "name": "بانک کوثر",
+      "category": "bank",
+      "categoryLabel": "بانک‌ها"
+    },
+    {
+      "slug": "bank-maskan",
+      "name": "بانک مسکن",
+      "category": "bank",
+      "categoryLabel": "بانک‌ها"
+    },
+    {
+      "slug": "bank-mehr-eghtesad",
+      "name": "بانک مهر اقتصاد",
+      "category": "bank",
+      "categoryLabel": "بانک‌ها"
+    },
+    {
+      "slug": "bank-mehr-iran",
+      "name": "بانک مهر ایران",
+      "category": "bank",
+      "categoryLabel": "بانک‌ها"
+    },
+    {
+      "slug": "bank-melall",
+      "name": "بانک ملل",
+      "category": "bank",
+      "categoryLabel": "بانک‌ها"
+    },
+    {
+      "slug": "bank-mellat",
+      "name": "بانک ملت",
+      "category": "bank",
+      "categoryLabel": "بانک‌ها"
+    },
+    {
+      "slug": "bank-melli",
+      "name": "بانک ملی",
+      "category": "bank",
+      "categoryLabel": "بانک‌ها"
+    },
+    {
+      "slug": "bank-noor",
+      "name": "بانک نور",
+      "category": "bank",
+      "categoryLabel": "بانک‌ها"
+    },
+    {
+      "slug": "bank-parsian",
+      "name": "بانک پارسیان",
+      "category": "bank",
+      "categoryLabel": "بانک‌ها"
+    },
+    {
+      "slug": "bank-pasargad",
+      "name": "بانک پاسارگاد",
+      "category": "bank",
+      "categoryLabel": "بانک‌ها"
+    },
+    {
+      "slug": "bank-postbank",
+      "name": "پست‌بانک",
+      "category": "bank",
+      "categoryLabel": "بانک‌ها"
+    },
+    {
+      "slug": "bank-refah",
+      "name": "بانک رفاه",
+      "category": "bank",
+      "categoryLabel": "بانک‌ها"
+    },
+    {
+      "slug": "bank-resalat",
+      "name": "بانک رسالت",
+      "category": "bank",
+      "categoryLabel": "بانک‌ها"
+    },
+    {
+      "slug": "bank-saderat",
+      "name": "بانک صادرات",
+      "category": "bank",
+      "categoryLabel": "بانک‌ها"
+    },
+    {
+      "slug": "bank-saman",
+      "name": "بانک سامان",
+      "category": "bank",
+      "categoryLabel": "بانک‌ها"
+    },
+    {
+      "slug": "bank-sanat-madan",
+      "name": "بانک صنعت و معدن",
+      "category": "bank",
+      "categoryLabel": "بانک‌ها"
+    },
+    {
+      "slug": "bank-sarmayeh",
+      "name": "بانک سرمایه",
+      "category": "bank",
+      "categoryLabel": "بانک‌ها"
+    },
+    {
+      "slug": "bank-sepah",
+      "name": "بانک سپه",
+      "category": "bank",
+      "categoryLabel": "بانک‌ها"
+    },
+    {
+      "slug": "bank-shahr",
+      "name": "بانک شهر",
+      "category": "bank",
+      "categoryLabel": "بانک‌ها"
+    },
+    {
+      "slug": "bank-sina",
+      "name": "بانک سینا",
+      "category": "bank",
+      "categoryLabel": "بانک‌ها"
+    },
+    {
+      "slug": "bank-standard-chartered",
+      "name": "استاندارد چارترد",
+      "category": "bank",
+      "categoryLabel": "بانک‌ها"
+    },
+    {
+      "slug": "bank-taavon-eslami",
+      "name": "بانک تعاون اسلامی",
+      "category": "bank",
+      "categoryLabel": "بانک‌ها"
+    },
+    {
+      "slug": "bank-tejarat",
+      "name": "بانک تجارت",
+      "category": "bank",
+      "categoryLabel": "بانک‌ها"
+    },
+    {
+      "slug": "bank-tosee",
+      "name": "بانک توسعه",
+      "category": "bank",
+      "categoryLabel": "بانک‌ها"
+    },
+    {
+      "slug": "bank-tosee-saderat",
+      "name": "بانک توسعه صادرات",
+      "category": "bank",
+      "categoryLabel": "بانک‌ها"
+    },
+    {
+      "slug": "bank-tosee-taavon",
+      "name": "بانک توسعه تعاون",
+      "category": "bank",
+      "categoryLabel": "بانک‌ها"
+    },
+    {
+      "slug": "insurance-alborz",
+      "name": "بیمه البرز",
+      "category": "insurance",
+      "categoryLabel": "بیمه"
+    },
+    {
+      "slug": "insurance-arman",
+      "name": "بیمه آرمان",
+      "category": "insurance",
+      "categoryLabel": "بیمه"
+    },
+    {
+      "slug": "insurance-asia",
+      "name": "بیمه آسیا",
+      "category": "insurance",
+      "categoryLabel": "بیمه"
+    },
+    {
+      "slug": "insurance-dana",
+      "name": "بیمه دانا",
+      "category": "insurance",
+      "categoryLabel": "بیمه"
+    },
+    {
+      "slug": "insurance-dey",
+      "name": "بیمه دی",
+      "category": "insurance",
+      "categoryLabel": "بیمه"
+    },
+    {
+      "slug": "insurance-iran",
+      "name": "بیمه ایران",
+      "category": "insurance",
+      "categoryLabel": "بیمه"
+    },
+    {
+      "slug": "insurance-karafarin",
+      "name": "بیمه کارآفرین",
+      "category": "insurance",
+      "categoryLabel": "بیمه"
+    },
+    {
+      "slug": "insurance-kosar",
+      "name": "بیمه کوثر",
+      "category": "insurance",
+      "categoryLabel": "بیمه"
+    },
+    {
+      "slug": "insurance-ma",
+      "name": "بیمه ما",
+      "category": "insurance",
+      "categoryLabel": "بیمه"
+    },
+    {
+      "slug": "insurance-markazi",
+      "name": "بیمه مرکزی",
+      "category": "insurance",
+      "categoryLabel": "بیمه"
+    },
+    {
+      "slug": "insurance-mellat",
+      "name": "بیمه ملت",
+      "category": "insurance",
+      "categoryLabel": "بیمه"
+    },
+    {
+      "slug": "insurance-moalem",
+      "name": "بیمه معلم",
+      "category": "insurance",
+      "categoryLabel": "بیمه"
+    },
+    {
+      "slug": "insurance-novin",
+      "name": "بیمه نوین",
+      "category": "insurance",
+      "categoryLabel": "بیمه"
+    },
+    {
+      "slug": "insurance-parsian",
+      "name": "بیمه پارسیان",
+      "category": "insurance",
+      "categoryLabel": "بیمه"
+    },
+    {
+      "slug": "insurance-pasargad",
+      "name": "بیمه پاسارگاد",
+      "category": "insurance",
+      "categoryLabel": "بیمه"
+    },
+    {
+      "slug": "insurance-raazi",
+      "name": "بیمه رازی",
+      "category": "insurance",
+      "categoryLabel": "بیمه"
+    },
+    {
+      "slug": "insurance-saman",
+      "name": "بیمه سامان",
+      "category": "insurance",
+      "categoryLabel": "بیمه"
+    },
+    {
+      "slug": "insurance-sina",
+      "name": "بیمه سینا",
+      "category": "insurance",
+      "categoryLabel": "بیمه"
+    },
+    {
+      "slug": "insurance-taavon",
+      "name": "بیمه تعاون",
+      "category": "insurance",
+      "categoryLabel": "بیمه"
+    },
+    {
+      "slug": "insurance-toseei",
+      "name": "بیمه توسعه",
+      "category": "insurance",
+      "categoryLabel": "بیمه"
+    },
+    {
+      "slug": "vod-aio",
+      "name": "آیو",
+      "category": "vod",
+      "categoryLabel": "پخش ویدیو"
+    },
+    {
+      "slug": "vod-anten",
+      "name": "آنتن",
+      "category": "vod",
+      "categoryLabel": "پخش ویدیو"
+    },
+    {
+      "slug": "vod-aparat",
+      "name": "آپارات",
+      "category": "vod",
+      "categoryLabel": "پخش ویدیو"
+    },
+    {
+      "slug": "vod-aparat-kodak",
+      "name": "آپارات کودک",
+      "category": "vod",
+      "categoryLabel": "پخش ویدیو"
+    },
+    {
+      "slug": "vod-aparat-sport",
+      "name": "آپارات ورزش",
+      "category": "vod",
+      "categoryLabel": "پخش ویدیو"
+    },
+    {
+      "slug": "vod-filimo",
+      "name": "فیلیمو",
+      "category": "vod",
+      "categoryLabel": "پخش ویدیو"
+    },
+    {
+      "slug": "vod-filmnet",
+      "name": "فیلم‌نت",
+      "category": "vod",
+      "categoryLabel": "پخش ویدیو"
+    },
+    {
+      "slug": "vod-namava",
+      "name": "نماوا",
+      "category": "vod",
+      "categoryLabel": "پخش ویدیو"
+    },
+    {
+      "slug": "vod-tamasha",
+      "name": "تماشا",
+      "category": "vod",
+      "categoryLabel": "پخش ویدیو"
+    },
+    {
+      "slug": "vod-telewebion",
+      "name": "تلوبیون",
+      "category": "vod",
+      "categoryLabel": "پخش ویدیو"
+    },
+    {
+      "slug": "fashion-charm-mashhad",
+      "name": "چرم مشهد",
+      "category": "fashion",
+      "categoryLabel": "پوشاک"
+    },
+    {
+      "slug": "fashion-dorsa",
+      "name": "درسا",
+      "category": "fashion",
+      "categoryLabel": "پوشاک"
+    },
+    {
+      "slug": "fashion-gerad",
+      "name": "گراد",
+      "category": "fashion",
+      "categoryLabel": "پوشاک"
+    },
+    {
+      "slug": "fashion-hacoupian",
+      "name": "هاکوپیان",
+      "category": "fashion",
+      "categoryLabel": "پوشاک"
+    },
+    {
+      "slug": "fashion-jpa",
+      "name": "جی‌پی‌ای",
+      "category": "fashion",
+      "categoryLabel": "پوشاک"
+    },
+    {
+      "slug": "fashion-lcman",
+      "name": "ال‌سی‌من",
+      "category": "fashion",
+      "categoryLabel": "پوشاک"
+    },
+    {
+      "slug": "fashion-majid",
+      "name": "مجید",
+      "category": "fashion",
+      "categoryLabel": "پوشاک"
+    },
+    {
+      "slug": "fashion-maral-charm",
+      "name": "چرم مارال",
+      "category": "fashion",
+      "categoryLabel": "پوشاک"
+    },
+    {
+      "slug": "fashion-novin-charm",
+      "name": "چرم نوین",
+      "category": "fashion",
+      "categoryLabel": "پوشاک"
+    },
+    {
+      "slug": "fashion-patan-jame",
+      "name": "پاتن جامه",
+      "category": "fashion",
+      "categoryLabel": "پوشاک"
+    },
+    {
+      "slug": "tv-shabake-1",
+      "name": "شبکه یک",
+      "category": "tv",
+      "categoryLabel": "تلویزیون"
+    },
+    {
+      "slug": "tv-shabake-2",
+      "name": "شبکه دو",
+      "category": "tv",
+      "categoryLabel": "تلویزیون"
+    },
+    {
+      "slug": "tv-shabake-3",
+      "name": "شبکه سه",
+      "category": "tv",
+      "categoryLabel": "تلویزیون"
+    },
+    {
+      "slug": "tv-shabake-4",
+      "name": "شبکه چهار",
+      "category": "tv",
+      "categoryLabel": "تلویزیون"
+    },
+    {
+      "slug": "tv-shabake-alkosar",
+      "name": "شبکه الکوثر",
+      "category": "tv",
+      "categoryLabel": "تلویزیون"
+    },
+    {
+      "slug": "tv-shabake-amuzesh",
+      "name": "شبکه آموزش",
+      "category": "tv",
+      "categoryLabel": "تلویزیون"
+    },
+    {
+      "slug": "tv-shabake-ifilm",
+      "name": "آی‌فیلم",
+      "category": "tv",
+      "categoryLabel": "تلویزیون"
+    },
+    {
+      "slug": "tv-shabake-jamejam",
+      "name": "شبکه جام‌جم",
+      "category": "tv",
+      "categoryLabel": "تلویزیون"
+    },
+    {
+      "slug": "tv-shabake-khabar",
+      "name": "شبکه خبر",
+      "category": "tv",
+      "categoryLabel": "تلویزیون"
+    },
+    {
+      "slug": "tv-shabake-mostanad",
+      "name": "شبکه مستند",
+      "category": "tv",
+      "categoryLabel": "تلویزیون"
+    },
+    {
+      "slug": "tv-shabake-namayesh",
+      "name": "شبکه نمایش",
+      "category": "tv",
+      "categoryLabel": "تلویزیون"
+    },
+    {
+      "slug": "tv-shabake-nasim",
+      "name": "شبکه نسیم",
+      "category": "tv",
+      "categoryLabel": "تلویزیون"
+    },
+    {
+      "slug": "tv-shabake-ofogh",
+      "name": "شبکه افق",
+      "category": "tv",
+      "categoryLabel": "تلویزیون"
+    },
+    {
+      "slug": "tv-shabake-omid",
+      "name": "شبکه امید",
+      "category": "tv",
+      "categoryLabel": "تلویزیون"
+    },
+    {
+      "slug": "tv-shabake-puya",
+      "name": "شبکه پویا",
+      "category": "tv",
+      "categoryLabel": "تلویزیون"
+    },
+    {
+      "slug": "tv-shabake-quran",
+      "name": "شبکه قرآن",
+      "category": "tv",
+      "categoryLabel": "تلویزیون"
+    },
+    {
+      "slug": "tv-shabake-salamat",
+      "name": "شبکه سلامت",
+      "category": "tv",
+      "categoryLabel": "تلویزیون"
+    },
+    {
+      "slug": "tv-shabake-sepehr",
+      "name": "شبکه سپهر",
+      "category": "tv",
+      "categoryLabel": "تلویزیون"
+    },
+    {
+      "slug": "tv-shabake-tamasha",
+      "name": "شبکه تماشا",
+      "category": "tv",
+      "categoryLabel": "تلویزیون"
+    },
+    {
+      "slug": "tv-shabake-tehran",
+      "name": "شبکه تهران",
+      "category": "tv",
+      "categoryLabel": "تلویزیون"
+    },
+    {
+      "slug": "tv-shabake-varzesh",
+      "name": "شبکه ورزش",
+      "category": "tv",
+      "categoryLabel": "تلویزیون"
+    },
+    {
+      "slug": "transportation-aseman",
+      "name": "آسمان",
+      "category": "transportation",
+      "categoryLabel": "حمل‌ونقل"
+    },
+    {
+      "slug": "transportation-ata",
+      "name": "آتا",
+      "category": "transportation",
+      "categoryLabel": "حمل‌ونقل"
+    },
+    {
+      "slug": "transportation-caspian",
+      "name": "کاسپین",
+      "category": "transportation",
+      "categoryLabel": "حمل‌ونقل"
+    },
+    {
+      "slug": "transportation-fadak",
+      "name": "فدک",
+      "category": "transportation",
+      "categoryLabel": "حمل‌ونقل"
+    },
+    {
+      "slug": "transportation-iran-air",
+      "name": "ایران‌ایر",
+      "category": "transportation",
+      "categoryLabel": "حمل‌ونقل"
+    },
+    {
+      "slug": "transportation-iran-airtour",
+      "name": "ایران‌ایرتور",
+      "category": "transportation",
+      "categoryLabel": "حمل‌ونقل"
+    },
+    {
+      "slug": "transportation-karun-air",
+      "name": "کارون",
+      "category": "transportation",
+      "categoryLabel": "حمل‌ونقل"
+    },
+    {
+      "slug": "transportation-kish-air",
+      "name": "کیش‌ایر",
+      "category": "transportation",
+      "categoryLabel": "حمل‌ونقل"
+    },
+    {
+      "slug": "transportation-mahan",
+      "name": "ماهان",
+      "category": "transportation",
+      "categoryLabel": "حمل‌ونقل"
+    },
+    {
+      "slug": "transportation-meraj",
+      "name": "معراج",
+      "category": "transportation",
+      "categoryLabel": "حمل‌ونقل"
+    },
+    {
+      "slug": "transportation-qeshm-air",
+      "name": "قشم‌ایر",
+      "category": "transportation",
+      "categoryLabel": "حمل‌ونقل"
+    },
+    {
+      "slug": "transportation-raja",
+      "name": "رجا",
+      "category": "transportation",
+      "categoryLabel": "حمل‌ونقل"
+    },
+    {
+      "slug": "transportation-saha",
+      "name": "ساها",
+      "category": "transportation",
+      "categoryLabel": "حمل‌ونقل"
+    },
+    {
+      "slug": "transportation-taban",
+      "name": "تابان",
+      "category": "transportation",
+      "categoryLabel": "حمل‌ونقل"
+    },
+    {
+      "slug": "automobile-bahman",
+      "name": "بهمن",
+      "category": "automobile",
+      "categoryLabel": "خودرو"
+    },
+    {
+      "slug": "automobile-iran-khodro",
+      "name": "ایران‌خودرو",
+      "category": "automobile",
+      "categoryLabel": "خودرو"
+    },
+    {
+      "slug": "automobile-kavir",
+      "name": "کویر موتور",
+      "category": "automobile",
+      "categoryLabel": "خودرو"
+    },
+    {
+      "slug": "automobile-kerman-motor",
+      "name": "کرمان موتور",
+      "category": "automobile",
+      "categoryLabel": "خودرو"
+    },
+    {
+      "slug": "automobile-niromotor",
+      "name": "نیرو موتور",
+      "category": "automobile",
+      "categoryLabel": "خودرو"
+    },
+    {
+      "slug": "automobile-pars-khodro",
+      "name": "پارس‌خودرو",
+      "category": "automobile",
+      "categoryLabel": "خودرو"
+    },
+    {
+      "slug": "automobile-saipa",
+      "name": "سایپا",
+      "category": "automobile",
+      "categoryLabel": "خودرو"
+    },
+    {
+      "slug": "automobile-zamyad",
+      "name": "زامیاد",
+      "category": "automobile",
+      "categoryLabel": "خودرو"
+    },
+    {
+      "slug": "food-abali",
+      "name": "آبعلی",
+      "category": "food",
+      "categoryLabel": "خوراکی و نوشیدنی"
+    },
+    {
+      "slug": "food-aidin",
+      "name": "آیدن",
+      "category": "food",
+      "categoryLabel": "خوراکی و نوشیدنی"
+    },
+    {
+      "slug": "food-anata",
+      "name": "آناتا",
+      "category": "food",
+      "categoryLabel": "خوراکی و نوشیدنی"
+    },
+    {
+      "slug": "food-ashimashi",
+      "name": "آشیماشی",
+      "category": "food",
+      "categoryLabel": "خوراکی و نوشیدنی"
+    },
+    {
+      "slug": "food-awlis",
+      "name": "آولیس",
+      "category": "food",
+      "categoryLabel": "خوراکی و نوشیدنی"
+    },
+    {
+      "slug": "food-behnoush",
+      "name": "بهنوش",
+      "category": "food",
+      "categoryLabel": "خوراکی و نوشیدنی"
+    },
+    {
+      "slug": "food-behrooz",
+      "name": "بهروز",
+      "category": "food",
+      "categoryLabel": "خوراکی و نوشیدنی"
+    },
+    {
+      "slug": "food-bijan",
+      "name": "بیژن",
+      "category": "food",
+      "categoryLabel": "خوراکی و نوشیدنی"
+    },
+    {
+      "slug": "food-cenan",
+      "name": "سنان",
+      "category": "food",
+      "categoryLabel": "خوراکی و نوشیدنی"
+    },
+    {
+      "slug": "food-cheetoz",
+      "name": "چیتوز",
+      "category": "food",
+      "categoryLabel": "خوراکی و نوشیدنی"
+    },
+    {
+      "slug": "food-chin-chin",
+      "name": "چین‌چین",
+      "category": "food",
+      "categoryLabel": "خوراکی و نوشیدنی"
+    },
+    {
+      "slug": "food-damdaran",
+      "name": "دم‌داران",
+      "category": "food",
+      "categoryLabel": "خوراکی و نوشیدنی"
+    },
+    {
+      "slug": "food-delpazir",
+      "name": "دلپذیر",
+      "category": "food",
+      "categoryLabel": "خوراکی و نوشیدنی"
+    },
+    {
+      "slug": "food-domino",
+      "name": "دومینو",
+      "category": "food",
+      "categoryLabel": "خوراکی و نوشیدنی"
+    },
+    {
+      "slug": "food-dorna",
+      "name": "دورنا",
+      "category": "food",
+      "categoryLabel": "خوراکی و نوشیدنی"
+    },
+    {
+      "slug": "food-farmand",
+      "name": "فرماند",
+      "category": "food",
+      "categoryLabel": "خوراکی و نوشیدنی"
+    },
+    {
+      "slug": "food-golestan",
+      "name": "گلستان",
+      "category": "food",
+      "categoryLabel": "خوراکی و نوشیدنی"
+    },
+    {
+      "slug": "food-haraz",
+      "name": "هراز",
+      "category": "food",
+      "categoryLabel": "خوراکی و نوشیدنی"
+    },
+    {
+      "slug": "food-kalleh",
+      "name": "کاله",
+      "category": "food",
+      "categoryLabel": "خوراکی و نوشیدنی"
+    },
+    {
+      "slug": "food-ladan",
+      "name": "لادن",
+      "category": "food",
+      "categoryLabel": "خوراکی و نوشیدنی"
+    },
+    {
+      "slug": "food-mahram",
+      "name": "محرم",
+      "category": "food",
+      "categoryLabel": "خوراکی و نوشیدنی"
+    },
+    {
+      "slug": "food-mahsham",
+      "name": "مشام",
+      "category": "food",
+      "categoryLabel": "خوراکی و نوشیدنی"
+    },
+    {
+      "slug": "food-mana",
+      "name": "مانا",
+      "category": "food",
+      "categoryLabel": "خوراکی و نوشیدنی"
+    },
+    {
+      "slug": "food-mazmaz",
+      "name": "مزمز",
+      "category": "food",
+      "categoryLabel": "خوراکی و نوشیدنی"
+    },
+    {
+      "slug": "food-mihan",
+      "name": "میهن",
+      "category": "food",
+      "categoryLabel": "خوراکی و نوشیدنی"
+    },
+    {
+      "slug": "food-minoo",
+      "name": "مینو",
+      "category": "food",
+      "categoryLabel": "خوراکی و نوشیدنی"
+    },
+    {
+      "slug": "food-naderi",
+      "name": "نادری",
+      "category": "food",
+      "categoryLabel": "خوراکی و نوشیدنی"
+    },
+    {
+      "slug": "food-nadi",
+      "name": "نادی",
+      "category": "food",
+      "categoryLabel": "خوراکی و نوشیدنی"
+    },
+    {
+      "slug": "food-naminoo",
+      "name": "نمینو",
+      "category": "food",
+      "categoryLabel": "خوراکی و نوشیدنی"
+    },
+    {
+      "slug": "food-nazari",
+      "name": "نظری",
+      "category": "food",
+      "categoryLabel": "خوراکی و نوشیدنی"
+    },
+    {
+      "slug": "food-pak",
+      "name": "پاک",
+      "category": "food",
+      "categoryLabel": "خوراکی و نوشیدنی"
+    },
+    {
+      "slug": "food-pegah",
+      "name": "پگاه",
+      "category": "food",
+      "categoryLabel": "خوراکی و نوشیدنی"
+    },
+    {
+      "slug": "food-rouzaneh",
+      "name": "روزانه",
+      "category": "food",
+      "categoryLabel": "خوراکی و نوشیدنی"
+    },
+    {
+      "slug": "food-sabah",
+      "name": "صباح",
+      "category": "food",
+      "categoryLabel": "خوراکی و نوشیدنی"
+    },
+    {
+      "slug": "food-saedinia",
+      "name": "ساعدنیا",
+      "category": "food",
+      "categoryLabel": "خوراکی و نوشیدنی"
+    },
+    {
+      "slug": "food-saharkhiz",
+      "name": "سحرخیز",
+      "category": "food",
+      "categoryLabel": "خوراکی و نوشیدنی"
+    },
+    {
+      "slug": "food-shahrzad-tea",
+      "name": "چای شهرزاد",
+      "category": "food",
+      "categoryLabel": "خوراکی و نوشیدنی"
+    },
+    {
+      "slug": "food-shilton",
+      "name": "شیلتون",
+      "category": "food",
+      "categoryLabel": "خوراکی و نوشیدنی"
+    },
+    {
+      "slug": "food-shirin-asal",
+      "name": "شیرین عسل",
+      "category": "food",
+      "categoryLabel": "خوراکی و نوشیدنی"
+    },
+    {
+      "slug": "food-sun-ich",
+      "name": "سان‌ایچ",
+      "category": "food",
+      "categoryLabel": "خوراکی و نوشیدنی"
+    },
+    {
+      "slug": "food-tabarok",
+      "name": "تبرک",
+      "category": "food",
+      "categoryLabel": "خوراکی و نوشیدنی"
+    },
+    {
+      "slug": "food-tabiat",
+      "name": "طبیعت",
+      "category": "food",
+      "categoryLabel": "خوراکی و نوشیدنی"
+    },
+    {
+      "slug": "food-tak-makaron",
+      "name": "تک ماکارون",
+      "category": "food",
+      "categoryLabel": "خوراکی و نوشیدنی"
+    },
+    {
+      "slug": "food-takdane",
+      "name": "تک‌دانه",
+      "category": "food",
+      "categoryLabel": "خوراکی و نوشیدنی"
+    },
+    {
+      "slug": "food-telavang",
+      "name": "تلاونگ",
+      "category": "food",
+      "categoryLabel": "خوراکی و نوشیدنی"
+    },
+    {
+      "slug": "food-yekoyek",
+      "name": "یک‌ویک",
+      "category": "food",
+      "categoryLabel": "خوراکی و نوشیدنی"
+    },
+    {
+      "slug": "food-zamzam",
+      "name": "زمزم",
+      "category": "food",
+      "categoryLabel": "خوراکی و نوشیدنی"
+    },
+    {
+      "slug": "food-zar",
+      "name": "زر",
+      "category": "food",
+      "categoryLabel": "خوراکی و نوشیدنی"
+    },
+    {
+      "slug": "university-afsari",
+      "name": "دانشکده افسری",
+      "category": "university",
+      "categoryLabel": "دانشگاه‌ها"
+    },
+    {
+      "slug": "university-al-zahra",
+      "name": "دانشگاه الزهرا",
+      "category": "university",
+      "categoryLabel": "دانشگاه‌ها"
+    },
+    {
+      "slug": "university-amirkabir",
+      "name": "دانشگاه امیرکبیر",
+      "category": "university",
+      "categoryLabel": "دانشگاه‌ها"
+    },
+    {
+      "slug": "university-azad",
+      "name": "دانشگاه آزاد",
+      "category": "university",
+      "categoryLabel": "دانشگاه‌ها"
+    },
+    {
+      "slug": "university-beheshti",
+      "name": "دانشگاه شهید بهشتی",
+      "category": "university",
+      "categoryLabel": "دانشگاه‌ها"
+    },
+    {
+      "slug": "university-chamran-ahvaz",
+      "name": "دانشگاه شهید چمران اهواز",
+      "category": "university",
+      "categoryLabel": "دانشگاه‌ها"
+    },
+    {
+      "slug": "university-elmosanat",
+      "name": "دانشگاه علم و صنعت",
+      "category": "university",
+      "categoryLabel": "دانشگاه‌ها"
+    },
+    {
+      "slug": "university-emam-hossein",
+      "name": "دانشگاه امام حسین",
+      "category": "university",
+      "categoryLabel": "دانشگاه‌ها"
+    },
+    {
+      "slug": "university-emam-sadegh",
+      "name": "دانشگاه امام صادق",
+      "category": "university",
+      "categoryLabel": "دانشگاه‌ها"
+    },
+    {
+      "slug": "university-esfahan",
+      "name": "دانشگاه اصفهان",
+      "category": "university",
+      "categoryLabel": "دانشگاه‌ها"
+    },
+    {
+      "slug": "university-fani-o-herfei",
+      "name": "دانشگاه فنی و حرفه‌ای",
+      "category": "university",
+      "categoryLabel": "دانشگاه‌ها"
+    },
+    {
+      "slug": "university-ferdosi",
+      "name": "دانشگاه فردوسی مشهد",
+      "category": "university",
+      "categoryLabel": "دانشگاه‌ها"
+    },
+    {
+      "slug": "university-golestan",
+      "name": "دانشگاه گلستان",
+      "category": "university",
+      "categoryLabel": "دانشگاه‌ها"
+    },
+    {
+      "slug": "university-honar",
+      "name": "دانشگاه هنر",
+      "category": "university",
+      "categoryLabel": "دانشگاه‌ها"
+    },
+    {
+      "slug": "university-khajenasir",
+      "name": "دانشگاه خواجه نصیر",
+      "category": "university",
+      "categoryLabel": "دانشگاه‌ها"
+    },
+    {
+      "slug": "university-kharazmi",
+      "name": "دانشگاه خوارزمی",
+      "category": "university",
+      "categoryLabel": "دانشگاه‌ها"
+    },
+    {
+      "slug": "university-olum-pezeshki-iran",
+      "name": "دانشگاه علوم پزشکی ایران",
+      "category": "university",
+      "categoryLabel": "دانشگاه‌ها"
+    },
+    {
+      "slug": "university-olum-pezeshki-tehran",
+      "name": "دانشگاه علوم پزشکی تهران",
+      "category": "university",
+      "categoryLabel": "دانشگاه‌ها"
+    },
+    {
+      "slug": "university-payamnoor",
+      "name": "دانشگاه پیام نور",
+      "category": "university",
+      "categoryLabel": "دانشگاه‌ها"
+    },
+    {
+      "slug": "university-sanati-qom",
+      "name": "دانشگاه صنعتی قم",
+      "category": "university",
+      "categoryLabel": "دانشگاه‌ها"
+    },
+    {
+      "slug": "university-seda-va-sima",
+      "name": "دانشگاه صداوسیما",
+      "category": "university",
+      "categoryLabel": "دانشگاه‌ها"
+    },
+    {
+      "slug": "university-semnan",
+      "name": "دانشگاه سمنان",
+      "category": "university",
+      "categoryLabel": "دانشگاه‌ها"
+    },
+    {
+      "slug": "university-shahed",
+      "name": "دانشگاه شاهد",
+      "category": "university",
+      "categoryLabel": "دانشگاه‌ها"
+    },
+    {
+      "slug": "university-sharif",
+      "name": "دانشگاه شریف",
+      "category": "university",
+      "categoryLabel": "دانشگاه‌ها"
+    },
+    {
+      "slug": "university-shiraz",
+      "name": "دانشگاه شیراز",
+      "category": "university",
+      "categoryLabel": "دانشگاه‌ها"
+    },
+    {
+      "slug": "university-soore",
+      "name": "دانشگاه سوره",
+      "category": "university",
+      "categoryLabel": "دانشگاه‌ها"
+    },
+    {
+      "slug": "university-tabatabaei",
+      "name": "دانشگاه علامه طباطبایی",
+      "category": "university",
+      "categoryLabel": "دانشگاه‌ها"
+    },
+    {
+      "slug": "university-tabriz",
+      "name": "دانشگاه تبریز",
+      "category": "university",
+      "categoryLabel": "دانشگاه‌ها"
+    },
+    {
+      "slug": "university-tarbiat-modarres",
+      "name": "دانشگاه تربیت مدرس",
+      "category": "university",
+      "categoryLabel": "دانشگاه‌ها"
+    },
+    {
+      "slug": "university-tehran",
+      "name": "دانشگاه تهران",
+      "category": "university",
+      "categoryLabel": "دانشگاه‌ها"
+    },
+    {
+      "slug": "university-yazd",
+      "name": "دانشگاه یزد",
+      "category": "university",
+      "categoryLabel": "دانشگاه‌ها"
+    },
+    {
+      "slug": "university-zanjan",
+      "name": "دانشگاه زنجان",
+      "category": "university",
+      "categoryLabel": "دانشگاه‌ها"
+    },
+    {
+      "slug": "gateway-aghay-pardakht",
+      "name": "آقای پرداخت",
+      "category": "gateway",
+      "categoryLabel": "درگاه پرداخت"
+    },
+    {
+      "slug": "gateway-asan-pardakht",
+      "name": "آسان پرداخت",
+      "category": "gateway",
+      "categoryLabel": "درگاه پرداخت"
+    },
+    {
+      "slug": "gateway-digipay",
+      "name": "دیجی‌پی",
+      "category": "gateway",
+      "categoryLabel": "درگاه پرداخت"
+    },
+    {
+      "slug": "gateway-hesabit",
+      "name": "حسابیت",
+      "category": "gateway",
+      "categoryLabel": "درگاه پرداخت"
+    },
+    {
+      "slug": "gateway-idpay",
+      "name": "آی‌دی‌پی",
+      "category": "gateway",
+      "categoryLabel": "درگاه پرداخت"
+    },
+    {
+      "slug": "gateway-nextpay",
+      "name": "نکست‌پی",
+      "category": "gateway",
+      "categoryLabel": "درگاه پرداخت"
+    },
+    {
+      "slug": "gateway-pasargad-pep",
+      "name": "پاسارگاد",
+      "category": "gateway",
+      "categoryLabel": "درگاه پرداخت"
+    },
+    {
+      "slug": "gateway-pay-ir",
+      "name": "پی‌آی‌آر",
+      "category": "gateway",
+      "categoryLabel": "درگاه پرداخت"
+    },
+    {
+      "slug": "gateway-payfa",
+      "name": "پی‌فا",
+      "category": "gateway",
+      "categoryLabel": "درگاه پرداخت"
+    },
+    {
+      "slug": "gateway-payping",
+      "name": "پی‌پینگ",
+      "category": "gateway",
+      "categoryLabel": "درگاه پرداخت"
+    },
+    {
+      "slug": "gateway-saman-kish",
+      "name": "سامان کیش",
+      "category": "gateway",
+      "categoryLabel": "درگاه پرداخت"
+    },
+    {
+      "slug": "gateway-sedad",
+      "name": "سداد",
+      "category": "gateway",
+      "categoryLabel": "درگاه پرداخت"
+    },
+    {
+      "slug": "gateway-sep",
+      "name": "سپ",
+      "category": "gateway",
+      "categoryLabel": "درگاه پرداخت"
+    },
+    {
+      "slug": "gateway-shaparak",
+      "name": "شاپرک",
+      "category": "gateway",
+      "categoryLabel": "درگاه پرداخت"
+    },
+    {
+      "slug": "gateway-snap-pay",
+      "name": "اسنپ‌پی",
+      "category": "gateway",
+      "categoryLabel": "درگاه پرداخت"
+    },
+    {
+      "slug": "gateway-vandar",
+      "name": "وندار",
+      "category": "gateway",
+      "categoryLabel": "درگاه پرداخت"
+    },
+    {
+      "slug": "gateway-zarrinpal",
+      "name": "زرین‌پال",
+      "category": "gateway",
+      "categoryLabel": "درگاه پرداخت"
+    },
+    {
+      "slug": "gateway-zibal",
+      "name": "زیبال",
+      "category": "gateway",
+      "categoryLabel": "درگاه پرداخت"
+    },
+    {
+      "slug": "media-360",
+      "name": "۳۶۰",
+      "category": "media",
+      "categoryLabel": "رسانه"
+    },
+    {
+      "slug": "media-borna",
+      "name": "برنا",
+      "category": "media",
+      "categoryLabel": "رسانه"
+    },
+    {
+      "slug": "media-digiato",
+      "name": "دیجیاتو",
+      "category": "media",
+      "categoryLabel": "رسانه"
+    },
+    {
+      "slug": "media-farhikhtegan",
+      "name": "فرهیختگان",
+      "category": "media",
+      "categoryLabel": "رسانه"
+    },
+    {
+      "slug": "media-fars",
+      "name": "فارس",
+      "category": "media",
+      "categoryLabel": "رسانه"
+    },
+    {
+      "slug": "media-hamshahri",
+      "name": "همشهری",
+      "category": "media",
+      "categoryLabel": "رسانه"
+    },
+    {
+      "slug": "media-irna",
+      "name": "ایرنا",
+      "category": "media",
+      "categoryLabel": "رسانه"
+    },
+    {
+      "slug": "media-isna",
+      "name": "ایسنا",
+      "category": "media",
+      "categoryLabel": "رسانه"
+    },
+    {
+      "slug": "media-keyhan",
+      "name": "کیهان",
+      "category": "media",
+      "categoryLabel": "رسانه"
+    },
+    {
+      "slug": "media-khabar-online",
+      "name": "خبر آنلاین",
+      "category": "media",
+      "categoryLabel": "رسانه"
+    },
+    {
+      "slug": "media-khabarnegaran-javan",
+      "name": "خبرنگاران جوان",
+      "category": "media",
+      "categoryLabel": "رسانه"
+    },
+    {
+      "slug": "media-mehr",
+      "name": "مهر",
+      "category": "media",
+      "categoryLabel": "رسانه"
+    },
+    {
+      "slug": "media-patttern",
+      "name": "پترن",
+      "category": "media",
+      "categoryLabel": "رسانه"
+    },
+    {
+      "slug": "media-taasnim",
+      "name": "تسنیم",
+      "category": "media",
+      "categoryLabel": "رسانه"
+    },
+    {
+      "slug": "media-varzesh3",
+      "name": "ورزش سه",
+      "category": "media",
+      "categoryLabel": "رسانه"
+    },
+    {
+      "slug": "media-zoomit",
+      "name": "زومیت",
+      "category": "media",
+      "categoryLabel": "رسانه"
+    },
+    {
+      "slug": "organization-ab",
+      "name": "آب و فاضلاب",
+      "category": "organization",
+      "categoryLabel": "سازمان‌ها و اداره‌ها"
+    },
+    {
+      "slug": "organization-amuzesh-parvaresh",
+      "name": "آموزش و پرورش",
+      "category": "organization",
+      "categoryLabel": "سازمان‌ها و اداره‌ها"
+    },
+    {
+      "slug": "organization-ateshneshani",
+      "name": "آتش‌نشانی",
+      "category": "organization",
+      "categoryLabel": "سازمان‌ها و اداره‌ها"
+    },
+    {
+      "slug": "organization-bargh",
+      "name": "برق",
+      "category": "organization",
+      "categoryLabel": "سازمان‌ها و اداره‌ها"
+    },
+    {
+      "slug": "organization-behzisti",
+      "name": "بهزیستی",
+      "category": "organization",
+      "categoryLabel": "سازمان‌ها و اداره‌ها"
+    },
+    {
+      "slug": "organization-borse-oraghe-bahador",
+      "name": "بورس اوراق بهادار",
+      "category": "organization",
+      "categoryLabel": "سازمان‌ها و اداره‌ها"
+    },
+    {
+      "slug": "organization-e-namad",
+      "name": "ای‌نماد",
+      "category": "organization",
+      "categoryLabel": "سازمان‌ها و اداره‌ها"
+    },
+    {
+      "slug": "organization-enteghal-khon",
+      "name": "انتقال خون",
+      "category": "organization",
+      "categoryLabel": "سازمان‌ها و اداره‌ها"
+    },
+    {
+      "slug": "organization-etehadie-kasb-va-kar-majazi",
+      "name": "اتحادیه کسب‌وکار مجازی",
+      "category": "organization",
+      "categoryLabel": "سازمان‌ها و اداره‌ها"
+    },
+    {
+      "slug": "organization-fani-o-herfeei",
+      "name": "فنی و حرفه‌ای",
+      "category": "organization",
+      "categoryLabel": "سازمان‌ها و اداره‌ها"
+    },
+    {
+      "slug": "organization-gas",
+      "name": "گاز",
+      "category": "organization",
+      "categoryLabel": "سازمان‌ها و اداره‌ها"
+    },
+    {
+      "slug": "organization-ghaza-o-darou",
+      "name": "غذا و دارو",
+      "category": "organization",
+      "categoryLabel": "سازمان‌ها و اداره‌ها"
+    },
+    {
+      "slug": "organization-ghove-ghazaeie",
+      "name": "قوه قضائیه",
+      "category": "organization",
+      "categoryLabel": "سازمان‌ها و اداره‌ها"
+    },
+    {
+      "slug": "organization-helal-ahmar",
+      "name": "هلال احمر",
+      "category": "organization",
+      "categoryLabel": "سازمان‌ها و اداره‌ها"
+    },
+    {
+      "slug": "organization-khane-cinema",
+      "name": "خانه سینما",
+      "category": "organization",
+      "categoryLabel": "سازمان‌ها و اداره‌ها"
+    },
+    {
+      "slug": "organization-komite-emdad",
+      "name": "کمیته امداد",
+      "category": "organization",
+      "categoryLabel": "سازمان‌ها و اداره‌ها"
+    },
+    {
+      "slug": "organization-mahak",
+      "name": "محک",
+      "category": "organization",
+      "categoryLabel": "سازمان‌ها و اداره‌ها"
+    },
+    {
+      "slug": "organization-metro",
+      "name": "مترو",
+      "category": "organization",
+      "categoryLabel": "سازمان‌ها و اداره‌ها"
+    },
+    {
+      "slug": "organization-miras-farhangi",
+      "name": "میراث فرهنگی",
+      "category": "organization",
+      "categoryLabel": "سازمان‌ها و اداره‌ها"
+    },
+    {
+      "slug": "organization-mokhaberat",
+      "name": "مخابرات",
+      "category": "organization",
+      "categoryLabel": "سازمان‌ها و اداره‌ها"
+    },
+    {
+      "slug": "organization-nezam-mohandesi",
+      "name": "نظام مهندسی",
+      "category": "organization",
+      "categoryLabel": "سازمان‌ها و اداره‌ها"
+    },
+    {
+      "slug": "organization-nezam-pezeshki",
+      "name": "نظام پزشکی",
+      "category": "organization",
+      "categoryLabel": "سازمان‌ها و اداره‌ها"
+    },
+    {
+      "slug": "organization-omur-maliati",
+      "name": "امور مالیاتی",
+      "category": "organization",
+      "categoryLabel": "سازمان‌ها و اداره‌ها"
+    },
+    {
+      "slug": "organization-post",
+      "name": "پست",
+      "category": "organization",
+      "categoryLabel": "سازمان‌ها و اداره‌ها"
+    },
+    {
+      "slug": "organization-rah-ahan",
+      "name": "راه‌آهن",
+      "category": "organization",
+      "categoryLabel": "سازمان‌ها و اداره‌ها"
+    },
+    {
+      "slug": "organization-sabteahval",
+      "name": "ثبت احوال",
+      "category": "organization",
+      "categoryLabel": "سازمان‌ها و اداره‌ها"
+    },
+    {
+      "slug": "organization-sanjesh",
+      "name": "سنجش",
+      "category": "organization",
+      "categoryLabel": "سازمان‌ها و اداره‌ها"
+    },
+    {
+      "slug": "organization-sedaosima",
+      "name": "صداوسیما",
+      "category": "organization",
+      "categoryLabel": "سازمان‌ها و اداره‌ها"
+    },
+    {
+      "slug": "organization-shahrdari",
+      "name": "شهرداری",
+      "category": "organization",
+      "categoryLabel": "سازمان‌ها و اداره‌ها"
+    },
+    {
+      "slug": "organization-standard",
+      "name": "استاندارد",
+      "category": "organization",
+      "categoryLabel": "سازمان‌ها و اداره‌ها"
+    },
+    {
+      "slug": "organization-tamin-ejtemaei",
+      "name": "تأمین اجتماعی",
+      "category": "organization",
+      "categoryLabel": "سازمان‌ها و اداره‌ها"
+    },
+    {
+      "slug": "organization-taxirani",
+      "name": "تاکسیرانی",
+      "category": "organization",
+      "categoryLabel": "سازمان‌ها و اداره‌ها"
+    },
+    {
+      "slug": "organization-tosee-fanavari-etelaat-va-rasanehaye-digital",
+      "name": "توسعه فناوری اطلاعات و رسانه‌های دیجیتال",
+      "category": "organization",
+      "categoryLabel": "سازمان‌ها و اداره‌ها"
+    },
+    {
+      "slug": "organization-vezarat-taavon",
+      "name": "وزارت تعاون",
+      "category": "organization",
+      "categoryLabel": "سازمان‌ها و اداره‌ها"
+    },
+    {
+      "slug": "social-bale",
+      "name": "بله",
+      "category": "social",
+      "categoryLabel": "شبکه‌های اجتماعی"
+    },
+    {
+      "slug": "social-eita",
+      "name": "ایتا",
+      "category": "social",
+      "categoryLabel": "شبکه‌های اجتماعی"
+    },
+    {
+      "slug": "social-gap",
+      "name": "گپ",
+      "category": "social",
+      "categoryLabel": "شبکه‌های اجتماعی"
+    },
+    {
+      "slug": "social-i-gap",
+      "name": "آی‌گپ",
+      "category": "social",
+      "categoryLabel": "شبکه‌های اجتماعی"
+    },
+    {
+      "slug": "social-nazdika",
+      "name": "نزدیکا",
+      "category": "social",
+      "categoryLabel": "شبکه‌های اجتماعی"
+    },
+    {
+      "slug": "social-rubika",
+      "name": "روبیکا",
+      "category": "social",
+      "categoryLabel": "شبکه‌های اجتماعی"
+    },
+    {
+      "slug": "social-shad",
+      "name": "شاد",
+      "category": "social",
+      "categoryLabel": "شبکه‌های اجتماعی"
+    },
+    {
+      "slug": "social-soroush",
+      "name": "سروش",
+      "category": "social",
+      "categoryLabel": "شبکه‌های اجتماعی"
+    },
+    {
+      "slug": "detergent-ave",
+      "name": "آوه",
+      "category": "detergent",
+      "categoryLabel": "شوینده و بهداشتی"
+    },
+    {
+      "slug": "detergent-darugar",
+      "name": "داروگر",
+      "category": "detergent",
+      "categoryLabel": "شوینده و بهداشتی"
+    },
+    {
+      "slug": "detergent-dorto",
+      "name": "درتو",
+      "category": "detergent",
+      "categoryLabel": "شوینده و بهداشتی"
+    },
+    {
+      "slug": "detergent-firooz",
+      "name": "فیروز",
+      "category": "detergent",
+      "categoryLabel": "شوینده و بهداشتی"
+    },
+    {
+      "slug": "detergent-golnar",
+      "name": "گلنار",
+      "category": "detergent",
+      "categoryLabel": "شوینده و بهداشتی"
+    },
+    {
+      "slug": "detergent-golrang",
+      "name": "گلرنگ",
+      "category": "detergent",
+      "categoryLabel": "شوینده و بهداشتی"
+    },
+    {
+      "slug": "detergent-home-care",
+      "name": "هوم کر",
+      "category": "detergent",
+      "categoryLabel": "شوینده و بهداشتی"
+    },
+    {
+      "slug": "detergent-latifeh",
+      "name": "لطیفه",
+      "category": "detergent",
+      "categoryLabel": "شوینده و بهداشتی"
+    },
+    {
+      "slug": "detergent-pakshoma",
+      "name": "پاکشوما",
+      "category": "detergent",
+      "categoryLabel": "شوینده و بهداشتی"
+    },
+    {
+      "slug": "detergent-parjak",
+      "name": "پرژک",
+      "category": "detergent",
+      "categoryLabel": "شوینده و بهداشتی"
+    },
+    {
+      "slug": "detergent-paxan",
+      "name": "پاکسان",
+      "category": "detergent",
+      "categoryLabel": "شوینده و بهداشتی"
+    },
+    {
+      "slug": "detergent-pril",
+      "name": "پریل",
+      "category": "detergent",
+      "categoryLabel": "شوینده و بهداشتی"
+    },
+    {
+      "slug": "detergent-sehat",
+      "name": "صحت",
+      "category": "detergent",
+      "categoryLabel": "شوینده و بهداشتی"
+    },
+    {
+      "slug": "detergent-softlan",
+      "name": "سافتلن",
+      "category": "detergent",
+      "categoryLabel": "شوینده و بهداشتی"
+    },
+    {
+      "slug": "detergent-tazh",
+      "name": "تازه",
+      "category": "detergent",
+      "categoryLabel": "شوینده و بهداشتی"
+    },
+    {
+      "slug": "store-aghaye-farsh",
+      "name": "آقای فرش",
+      "category": "store",
+      "categoryLabel": "فروشگاه‌ها"
+    },
+    {
+      "slug": "store-daily-market",
+      "name": "دیلی مارکت",
+      "category": "store",
+      "categoryLabel": "فروشگاه‌ها"
+    },
+    {
+      "slug": "store-etka",
+      "name": "اتکا",
+      "category": "store",
+      "categoryLabel": "فروشگاه‌ها"
+    },
+    {
+      "slug": "store-haft",
+      "name": "هفت",
+      "category": "store",
+      "categoryLabel": "فروشگاه‌ها"
+    },
+    {
+      "slug": "store-hyperstar",
+      "name": "هایپراستار",
+      "category": "store",
+      "categoryLabel": "فروشگاه‌ها"
+    },
+    {
+      "slug": "store-iran-mall",
+      "name": "ایران‌مال",
+      "category": "store",
+      "categoryLabel": "فروشگاه‌ها"
+    },
+    {
+      "slug": "store-ivan",
+      "name": "ایوان",
+      "category": "store",
+      "categoryLabel": "فروشگاه‌ها"
+    },
+    {
+      "slug": "store-janbo",
+      "name": "جانبو",
+      "category": "store",
+      "categoryLabel": "فروشگاه‌ها"
+    },
+    {
+      "slug": "store-kourosh-mall",
+      "name": "کوروش‌مال",
+      "category": "store",
+      "categoryLabel": "فروشگاه‌ها"
+    },
+    {
+      "slug": "store-ofogh-kourosh",
+      "name": "افق کوروش",
+      "category": "store",
+      "categoryLabel": "فروشگاه‌ها"
+    },
+    {
+      "slug": "store-okala",
+      "name": "اوکالا",
+      "category": "store",
+      "categoryLabel": "فروشگاه‌ها"
+    },
+    {
+      "slug": "store-refah",
+      "name": "رفاه",
+      "category": "store",
+      "categoryLabel": "فروشگاه‌ها"
+    },
+    {
+      "slug": "store-saraye-irani",
+      "name": "سرای ایرانی",
+      "category": "store",
+      "categoryLabel": "فروشگاه‌ها"
+    },
+    {
+      "slug": "store-shahre-farsh",
+      "name": "شهر فرش",
+      "category": "store",
+      "categoryLabel": "فروشگاه‌ها"
+    },
+    {
+      "slug": "store-shahre-lavazem-khanegi",
+      "name": "شهر لوازم خانگی",
+      "category": "store",
+      "categoryLabel": "فروشگاه‌ها"
+    },
+    {
+      "slug": "store-shahrvand",
+      "name": "شهروند",
+      "category": "store",
+      "categoryLabel": "فروشگاه‌ها"
+    },
+    {
+      "slug": "store-tirajeh",
+      "name": "تیراژه",
+      "category": "store",
+      "categoryLabel": "فروشگاه‌ها"
+    },
+    {
+      "slug": "tech-afp-arman-fara-pajoohan",
+      "name": "آرمان‌فرا پژوهان",
+      "category": "tech",
+      "categoryLabel": "فناوری"
+    },
+    {
+      "slug": "tech-ciman-qaen",
+      "name": "سیمان قائن",
+      "category": "tech",
+      "categoryLabel": "فناوری"
+    },
+    {
+      "slug": "tech-hamkaran-system",
+      "name": "همکاران سیستم",
+      "category": "tech",
+      "categoryLabel": "فناوری"
+    },
+    {
+      "slug": "tech-holoo",
+      "name": "هولو",
+      "category": "tech",
+      "categoryLabel": "فناوری"
+    },
+    {
+      "slug": "tech-rayvarz",
+      "name": "رای‌ورز",
+      "category": "tech",
+      "categoryLabel": "فناوری"
+    },
+    {
+      "slug": "football-alouminium",
+      "name": "آلومینیوم",
+      "category": "football",
+      "categoryLabel": "فوتبال"
+    },
+    {
+      "slug": "football-esteghlal",
+      "name": "استقلال",
+      "category": "football",
+      "categoryLabel": "فوتبال"
+    },
+    {
+      "slug": "football-esteghlal-kh",
+      "name": "استقلال خوزستان",
+      "category": "football",
+      "categoryLabel": "فوتبال"
+    },
+    {
+      "slug": "football-foolad",
+      "name": "فولاد",
+      "category": "football",
+      "categoryLabel": "فوتبال"
+    },
+    {
+      "slug": "football-gol-gohar",
+      "name": "گل‌گهر",
+      "category": "football",
+      "categoryLabel": "فوتبال"
+    },
+    {
+      "slug": "football-iran",
+      "name": "تیم ملی ایران",
+      "category": "football",
+      "categoryLabel": "فوتبال"
+    },
+    {
+      "slug": "football-malavan",
+      "name": "ملوان",
+      "category": "football",
+      "categoryLabel": "فوتبال"
+    },
+    {
+      "slug": "football-mes-rafsanjan",
+      "name": "مس رفسنجان",
+      "category": "football",
+      "categoryLabel": "فوتبال"
+    },
+    {
+      "slug": "football-nassaji",
+      "name": "نساجی",
+      "category": "football",
+      "categoryLabel": "فوتبال"
+    },
+    {
+      "slug": "football-perspolis",
+      "name": "پرسپولیس",
+      "category": "football",
+      "categoryLabel": "فوتبال"
+    },
+    {
+      "slug": "football-sepahan",
+      "name": "سپاهان",
+      "category": "football",
+      "categoryLabel": "فوتبال"
+    },
+    {
+      "slug": "football-shams-azar",
+      "name": "شمس‌آذر",
+      "category": "football",
+      "categoryLabel": "فوتبال"
+    },
+    {
+      "slug": "football-tractor",
+      "name": "تراکتور",
+      "category": "football",
+      "categoryLabel": "فوتبال"
+    },
+    {
+      "slug": "football-zobahan",
+      "name": "ذوب‌آهن",
+      "category": "football",
+      "categoryLabel": "فوتبال"
+    },
+    {
+      "slug": "appliance-absal",
+      "name": "آبسال",
+      "category": "appliance",
+      "categoryLabel": "لوازم خانگی"
+    },
+    {
+      "slug": "appliance-akhavan",
+      "name": "اخوان",
+      "category": "appliance",
+      "categoryLabel": "لوازم خانگی"
+    },
+    {
+      "slug": "appliance-bimax",
+      "name": "بیمکس",
+      "category": "appliance",
+      "categoryLabel": "لوازم خانگی"
+    },
+    {
+      "slug": "appliance-butane",
+      "name": "بوتان",
+      "category": "appliance",
+      "categoryLabel": "لوازم خانگی"
+    },
+    {
+      "slug": "appliance-daewoo",
+      "name": "دوو",
+      "category": "appliance",
+      "categoryLabel": "لوازم خانگی"
+    },
+    {
+      "slug": "appliance-dipoint",
+      "name": "دی‌پوینت",
+      "category": "appliance",
+      "categoryLabel": "لوازم خانگی"
+    },
+    {
+      "slug": "appliance-emersan",
+      "name": "امرسان",
+      "category": "appliance",
+      "categoryLabel": "لوازم خانگی"
+    },
+    {
+      "slug": "appliance-himalia",
+      "name": "هیمالیا",
+      "category": "appliance",
+      "categoryLabel": "لوازم خانگی"
+    },
+    {
+      "slug": "appliance-kachiran",
+      "name": "کاچیران",
+      "category": "appliance",
+      "categoryLabel": "لوازم خانگی"
+    },
+    {
+      "slug": "appliance-khoshkhab",
+      "name": "خوش‌خواب",
+      "category": "appliance",
+      "categoryLabel": "لوازم خانگی"
+    },
+    {
+      "slug": "appliance-mohtasham",
+      "name": "محتشم",
+      "category": "appliance",
+      "categoryLabel": "لوازم خانگی"
+    },
+    {
+      "slug": "appliance-nilper",
+      "name": "نیلپر",
+      "category": "appliance",
+      "categoryLabel": "لوازم خانگی"
+    },
+    {
+      "slug": "appliance-palaz",
+      "name": "پالاز",
+      "category": "appliance",
+      "categoryLabel": "لوازم خانگی"
+    },
+    {
+      "slug": "appliance-pars-khazar",
+      "name": "پارس خزر",
+      "category": "appliance",
+      "categoryLabel": "لوازم خانگی"
+    },
+    {
+      "slug": "appliance-sanam",
+      "name": "سنام",
+      "category": "appliance",
+      "categoryLabel": "لوازم خانگی"
+    },
+    {
+      "slug": "appliance-snowa",
+      "name": "اسنوا",
+      "category": "appliance",
+      "categoryLabel": "لوازم خانگی"
+    },
+    {
+      "slug": "appliance-steel-alborz",
+      "name": "استیل البرز",
+      "category": "appliance",
+      "categoryLabel": "لوازم خانگی"
+    },
+    {
+      "slug": "appliance-x-vision",
+      "name": "ایکس‌ویژن",
+      "category": "appliance",
+      "categoryLabel": "لوازم خانگی"
+    },
+    {
+      "slug": "website-achareh",
+      "name": "آچاره",
+      "category": "website",
+      "categoryLabel": "وب‌سایت‌ها"
+    },
+    {
+      "slug": "website-alibaba",
+      "name": "علی‌بابا",
+      "category": "website",
+      "categoryLabel": "وب‌سایت‌ها"
+    },
+    {
+      "slug": "website-alopeik",
+      "name": "آلوپیک",
+      "category": "website",
+      "categoryLabel": "وب‌سایت‌ها"
+    },
+    {
+      "slug": "website-azki",
+      "name": "ازکی",
+      "category": "website",
+      "categoryLabel": "وب‌سایت‌ها"
+    },
+    {
+      "slug": "website-badesaba",
+      "name": "بادصبا",
+      "category": "website",
+      "categoryLabel": "وب‌سایت‌ها"
+    },
+    {
+      "slug": "website-balad",
+      "name": "بلد",
+      "category": "website",
+      "categoryLabel": "وب‌سایت‌ها"
+    },
+    {
+      "slug": "website-banimode",
+      "name": "بانی‌مد",
+      "category": "website",
+      "categoryLabel": "وب‌سایت‌ها"
+    },
+    {
+      "slug": "website-basalam",
+      "name": "باسلام",
+      "category": "website",
+      "categoryLabel": "وب‌سایت‌ها"
+    },
+    {
+      "slug": "website-bime-bazar",
+      "name": "بیمه‌بازار",
+      "category": "website",
+      "categoryLabel": "وب‌سایت‌ها"
+    },
+    {
+      "slug": "website-bimeh-com",
+      "name": "بیمه دات کام",
+      "category": "website",
+      "categoryLabel": "وب‌سایت‌ها"
+    },
+    {
+      "slug": "website-digikala",
+      "name": "دیجی‌کالا",
+      "category": "website",
+      "categoryLabel": "وب‌سایت‌ها"
+    },
+    {
+      "slug": "website-digikala-jet",
+      "name": "دیجی‌کالا جت",
+      "category": "website",
+      "categoryLabel": "وب‌سایت‌ها"
+    },
+    {
+      "slug": "website-divar",
+      "name": "دیوار",
+      "category": "website",
+      "categoryLabel": "وب‌سایت‌ها"
+    },
+    {
+      "slug": "website-e-seminar",
+      "name": "ای‌سمینار",
+      "category": "website",
+      "categoryLabel": "وب‌سایت‌ها"
+    },
+    {
+      "slug": "website-fidibo",
+      "name": "فیدیبو",
+      "category": "website",
+      "categoryLabel": "وب‌سایت‌ها"
+    },
+    {
+      "slug": "website-flightio",
+      "name": "فلایتیو",
+      "category": "website",
+      "categoryLabel": "وب‌سایت‌ها"
+    },
+    {
+      "slug": "website-flytoday",
+      "name": "فلای‌تودی",
+      "category": "website",
+      "categoryLabel": "وب‌سایت‌ها"
+    },
+    {
+      "slug": "website-hafhashtad",
+      "name": "هفت‌هشتاد",
+      "category": "website",
+      "categoryLabel": "وب‌سایت‌ها"
+    },
+    {
+      "slug": "website-hamrahcard",
+      "name": "همراه‌کارت",
+      "category": "website",
+      "categoryLabel": "وب‌سایت‌ها"
+    },
+    {
+      "slug": "website-host-iran",
+      "name": "هاست ایران",
+      "category": "website",
+      "categoryLabel": "وب‌سایت‌ها"
+    },
+    {
+      "slug": "website-iranicard",
+      "name": "ایران‌کارت",
+      "category": "website",
+      "categoryLabel": "وب‌سایت‌ها"
+    },
+    {
+      "slug": "website-jabama",
+      "name": "جاباما",
+      "category": "website",
+      "categoryLabel": "وب‌سایت‌ها"
+    },
+    {
+      "slug": "website-jobvision",
+      "name": "جاب‌ویژن",
+      "category": "website",
+      "categoryLabel": "وب‌سایت‌ها"
+    },
+    {
+      "slug": "website-karname",
+      "name": "کارنامه",
+      "category": "website",
+      "categoryLabel": "وب‌سایت‌ها"
+    },
+    {
+      "slug": "website-khanoumi",
+      "name": "خانومی",
+      "category": "website",
+      "categoryLabel": "وب‌سایت‌ها"
+    },
+    {
+      "slug": "website-maktabkhoone",
+      "name": "مکتب‌خونه",
+      "category": "website",
+      "categoryLabel": "وب‌سایت‌ها"
+    },
+    {
+      "slug": "website-miare",
+      "name": "میاره",
+      "category": "website",
+      "categoryLabel": "وب‌سایت‌ها"
+    },
+    {
+      "slug": "website-mili",
+      "name": "میلی",
+      "category": "website",
+      "categoryLabel": "وب‌سایت‌ها"
+    },
+    {
+      "slug": "website-mr-bilit",
+      "name": "آقای بلیت",
+      "category": "website",
+      "categoryLabel": "وب‌سایت‌ها"
+    },
+    {
+      "slug": "website-neshan",
+      "name": "نشان",
+      "category": "website",
+      "categoryLabel": "وب‌سایت‌ها"
+    },
+    {
+      "slug": "website-nobitex",
+      "name": "نوبیتکس",
+      "category": "website",
+      "categoryLabel": "وب‌سایت‌ها"
+    },
+    {
+      "slug": "website-otaghak",
+      "name": "اتاقک",
+      "category": "website",
+      "categoryLabel": "وب‌سایت‌ها"
+    },
+    {
+      "slug": "website-ponisha",
+      "name": "پونیشا",
+      "category": "website",
+      "categoryLabel": "وب‌سایت‌ها"
+    },
+    {
+      "slug": "website-raychat",
+      "name": "رایچت",
+      "category": "website",
+      "categoryLabel": "وب‌سایت‌ها"
+    },
+    {
+      "slug": "website-rtl",
+      "name": "آر‌تی‌ال",
+      "category": "website",
+      "categoryLabel": "وب‌سایت‌ها"
+    },
+    {
+      "slug": "website-safar-724",
+      "name": "سفر ۷۲۴",
+      "category": "website",
+      "categoryLabel": "وب‌سایت‌ها"
+    },
+    {
+      "slug": "website-shab",
+      "name": "شب",
+      "category": "website",
+      "categoryLabel": "وب‌سایت‌ها"
+    },
+    {
+      "slug": "website-sheypoor",
+      "name": "شیپور",
+      "category": "website",
+      "categoryLabel": "وب‌سایت‌ها"
+    },
+    {
+      "slug": "website-snap",
+      "name": "اسنپ",
+      "category": "website",
+      "categoryLabel": "وب‌سایت‌ها"
+    },
+    {
+      "slug": "website-snapp-doctor",
+      "name": "اسنپ‌دکتر",
+      "category": "website",
+      "categoryLabel": "وب‌سایت‌ها"
+    },
+    {
+      "slug": "website-snapp-food",
+      "name": "اسنپ‌فود",
+      "category": "website",
+      "categoryLabel": "وب‌سایت‌ها"
+    },
+    {
+      "slug": "website-snapp-trip",
+      "name": "اسنپ‌تریپ",
+      "category": "website",
+      "categoryLabel": "وب‌سایت‌ها"
+    },
+    {
+      "slug": "website-taghche",
+      "name": "طاقچه",
+      "category": "website",
+      "categoryLabel": "وب‌سایت‌ها"
+    },
+    {
+      "slug": "website-takhfifan",
+      "name": "تخفیفان",
+      "category": "website",
+      "categoryLabel": "وب‌سایت‌ها"
+    },
+    {
+      "slug": "website-tapsi",
+      "name": "تپسی",
+      "category": "website",
+      "categoryLabel": "وب‌سایت‌ها"
+    },
+    {
+      "slug": "website-tec-nolife",
+      "name": "تک‌نولایف",
+      "category": "website",
+      "categoryLabel": "وب‌سایت‌ها"
+    },
+    {
+      "slug": "website-tipax",
+      "name": "تیپاکس",
+      "category": "website",
+      "categoryLabel": "وب‌سایت‌ها"
+    },
+    {
+      "slug": "website-torob",
+      "name": "ترب",
+      "category": "website",
+      "categoryLabel": "وب‌سایت‌ها"
+    },
+    {
+      "slug": "website-zhaket",
+      "name": "ژاکت",
+      "category": "website",
+      "categoryLabel": "وب‌سایت‌ها"
+    }
+  ]
+}

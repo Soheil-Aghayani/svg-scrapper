@@ -49,7 +49,7 @@ async function run() {
     const pathsMap = {};
 
     for (const name of names) {
-      const svgUrl = `https://i.allsvgicons.com/${packArg}/${name}.svg`;
+      const svgUrl = `https://api.iconify.design/${packArg}/${name}.svg`;
       try {
         const svgContent = await fetchUrl(svgUrl);
         fs.writeFileSync(path.join(outputDir, `${name}.svg`), svgContent);

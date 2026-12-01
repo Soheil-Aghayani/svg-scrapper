@@ -190,6 +190,50 @@ body {
   flex-wrap: wrap;
 }
 
+.farsify-options {
+  display: grid;
+  grid-template-columns: minmax(180px, 0.75fr) minmax(180px, 0.75fr) minmax(220px, 1.5fr);
+  gap: 0.75rem;
+  align-items: end;
+  padding: 0.85rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: rgba(4, 8, 12, 0.38);
+}
+
+.farsify-options[hidden] {
+  display: none;
+}
+
+.farsify-control {
+  display: grid;
+  gap: 0.35rem;
+  color: var(--text-muted);
+  font-size: 0.73rem;
+  font-weight: 600;
+}
+
+.farsify-control .preset-select {
+  width: 100%;
+  min-width: 0;
+}
+
+.farsify-source-note {
+  display: grid;
+  gap: 0.25rem;
+  align-self: center;
+  color: var(--text-muted);
+  font-size: 0.73rem;
+  line-height: 1.4;
+}
+
+.farsify-source-note a {
+  width: fit-content;
+  color: #6ee7b7;
+  text-decoration: underline;
+  text-underline-offset: 0.16rem;
+}
+
 .input-group {
   flex: 1;
   min-width: 280px;
@@ -797,6 +841,17 @@ body {
   margin-top: 0.3rem;
 }
 
+.brand-svg-preview {
+  display: block;
+  width: min(72px, 75%);
+  height: 72px;
+  object-fit: contain;
+}
+
+.brand-svg-preview.is-mono {
+  filter: brightness(0) invert(1);
+}
+
 .icon-card:hover .icon-preview {
   transform: scale(1.08);
 }
@@ -814,6 +869,17 @@ body {
   margin-bottom: 0.1rem;
   padding: 0 0.25rem;
   transition: color 0.18s ease;
+}
+
+.farsify-category-badge {
+  max-width: calc(100% - 1rem);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.farsify-icon-name {
+  font-family: Tahoma, 'Segoe UI', sans-serif;
+  font-size: 0.74rem;
 }
 
 .icon-card:hover .icon-name {
@@ -1469,6 +1535,11 @@ body {
 
   .control-panel {
     padding: 1rem;
+  }
+
+  .farsify-options {
+    grid-template-columns: 1fr;
+    align-items: stretch;
   }
 
   .input-group,

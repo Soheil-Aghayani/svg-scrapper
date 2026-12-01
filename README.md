@@ -57,7 +57,8 @@ Every push to `main` runs the Vite production build and deploys the `dist/` arti
 | --- | --- |
 | Global search | Search the full catalog for terms like `arrow`, `cloud`, or `starfield` |
 | Collection mode | Search within Lucide, Heroicons, Tabler, Material, flags, logos, emoji, and other preset packs |
-| Source URLs | Paste an `allsvgicons.com/pack/...` or `allsvgicons.com/collections/...` URL to load its mapped collection |
+| Iranian logos | Search all 417 Farsify brand entries by Persian name or category, then choose color or monochrome SVGs |
+| Source URLs | Paste a collection prefix, Farsify logo URL, or legacy AllSVGIcons URL alias |
 | Live controls | Filter the loaded grid, change preview color and size, then select or clear icons |
 | Copy actions | Copy a single path, complete styled SVG markup, or a JSON map of selected paths |
 | Export actions | Save one SVG or download selected and filtered icons as a ZIP archive |
@@ -79,7 +80,7 @@ Search a word, pack, or source URL
      Preview -> shape -> copy or ship
 ```
 
-The browser talks directly to the public Iconify API and SVG endpoints. The Python CLI tries the allsvgicons.com SVG endpoint first and falls back to Iconify when needed.
+The browser and both command-line downloaders use the public Iconify API directly. The browser also reads Farsify's Iranian-logo catalog and fetches each SVG from Farsify only when previewed or selected. Legacy AllSVGIcons pack and collection URLs are accepted only to resolve an Iconify collection prefix; no SVG downloads are sent to AllSVGIcons.
 
 ## Run it locally
 
@@ -101,6 +102,32 @@ npm run preview
 
 The live dashboard uses the browser Clipboard API, network requests to the icon services, and JSZip from its CDN URL for ZIP creation.
 
+## MCP server for AI assistants
+
+The repository includes a local, read-only MCP server in [`mcp-server/`](mcp-server/). It searches Iconify and the Farsify Iranian-logo catalog, and fetches individual SVGs; it does not call allsvgicons.com or require an AllSVGIcons account. The server runs locally over `stdio`; GitHub Pages hosts only the static browser workbench. See the [Persian setup guide](mcp-server/README.md).
+
+| Tool | Purpose |
+| --- | --- |
+| `search_icons` | Search all Iconify collections or restrict results to one prefix, such as `solar` |
+| `fetch_icon_svg` | Fetch one SVG by its full name, such as `solar:calendar-date-linear` |
+| `get_collection_info` | Read a collection's title, author, size, and license details |
+| `search_farsify_logos` | Search Iranian brand logos by Persian name, category, and color variant |
+| `fetch_farsify_logo_svg` | Fetch one listed logo's color or monochrome SVG |
+
+### Set up with Codex on Windows
+
+Requirements: Node.js 18+ and the Codex CLI. Run these commands from the repository root:
+
+```powershell
+npm run mcp:install
+npm run mcp:setup:codex
+codex mcp get svg-scrapper-icons
+```
+
+Restart Codex after setup. It launches the server when a tool is needed, so no separate terminal needs to stay open. The setup script updates only a registration that already points to this project or its previous standalone location; it stops if another server already owns the same name.
+
+The MCP uses public APIs without API keys. Public availability is not a promise of unlimited requests; keep searches focused. Farsify says the logos belong to their respective brands, so check the brand's terms before redistribution. The linked [Farsify GitHub repository](https://github.com/mmdju/farsify) contains React interface components; the logo catalog and SVG files are served separately by [farsifyui.ir](https://farsifyui.ir/logos).
+
 ## Python pipeline
 
 ```bash
@@ -114,13 +141,12 @@ python svg_scraper.py --pack heroicons --output ./heroicons --limit 100
 python svg_scraper.py --pack circle-flags --export-paths flags_paths.json
 
 # Build an SVG sprite with concurrent downloads
-python svg_scraper.py --url https://allsvgicons.com/collections/flags/ \
-  --limit 200 --workers 12 --export-sprite flags_sprite.svg
+python svg_scraper.py --pack circle-flags --limit 200 --workers 12 --export-sprite flags_sprite.svg
 ```
 
 | Option | Purpose |
 | --- | --- |
-| `--pack`, `-p` | Collection prefix or allsvgicons.com URL |
+| `--pack`, `-p` | Iconify collection prefix; legacy AllSVGIcons URLs are also accepted as prefix aliases |
 | `--url`, `-u` | Alias for `--pack` |
 | `--output`, `-o` | Directory for individual SVG files |
 | `--zip`, `-z` | ZIP archive destination |
@@ -136,7 +162,7 @@ node cli.js --pack lucide --limit 30 --output ./lucide_icons
 node cli.js --pack simple-icons --limit 50 --output ./brand_icons
 ```
 
-The Node.js utility reads the collection catalog, downloads the requested SVG files, and writes `_paths.json` beside them.
+The Node.js utility reads the Iconify collection catalog, downloads SVG files from Iconify, and writes `_paths.json` beside them.
 
 ## Project map
 
@@ -146,6 +172,9 @@ style.css                     Cold-chrome interface system
 app.js                        Search, preview, selection, and export logic
 svg_scraper.py                Concurrent Python downloader and exporter
 cli.js                        Node.js collection downloader
+mcp-server/                   Local stdio MCP server for AI assistants
+public/farsify-logos.json     Farsify Iranian-logo names and category index
+public/brands/                Mahoor Gallery logo and its source note
 vite.config.js                Relative asset base for GitHub Pages
 public/robots.txt             Crawler instructions and sitemap location
 public/sitemap.xml            Public site URL for search engines
@@ -162,7 +191,9 @@ The visual language is deliberate: graphite surfaces, brushed-steel highlights, 
 ## Data, licensing, and responsible use
 
 - Catalogs and search results come from the public [Iconify API](https://iconify.design/docs/api/).
-- SVG downloads use [allsvgicons.com](https://allsvgicons.com/) and, in the Python pipeline, the Iconify SVG endpoint as a fallback.
+- The browser, command-line tools, and MCP fetch SVGs from the [public Iconify API](https://iconify.design/docs/api/). Legacy AllSVGIcons URLs are treated only as collection-name aliases.
+- The browser and MCP read the public [Farsify Iranian-logo catalog](https://farsifyui.ir/logos) and request the selected SVG directly from Farsify. The local JSON contains catalog metadata, not copies of all 417 SVG files.
+- Farsify's [terms](https://farsifyui.ir/terms) state that brand logos belong to their owners and each brand's terms apply. `public/brands/README.md` records the source of the Mahoor Gallery PNG.
 - Icon collections can have different authors and licenses. Review the source collection license before redistributing downloaded assets.
 - SVG Scrapper is an independent utility and is not affiliated with Iconify or allsvgicons.com.
 - Be considerate of public APIs and source services. Avoid unnecessarily large or repeated downloads.
