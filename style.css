@@ -1,5 +1,17 @@
 @import url('https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
 
+@font-face {
+  font-family: 'Estedad';
+  src: url('./assets/fonts/estedad-variable.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:lang(fa) {
+  font-family: 'Estedad', 'IBM Plex Sans', system-ui, sans-serif;
+}
+
 :root {
   --bg-dark: #080b0f;
   --bg-card: rgba(18, 24, 30, 0.82);
@@ -878,8 +890,12 @@ body {
 }
 
 .farsify-icon-name {
-  font-family: Tahoma, 'Segoe UI', sans-serif;
+  font-family: 'Estedad', 'IBM Plex Sans', system-ui, sans-serif;
   font-size: 0.74rem;
+}
+
+#farsifyCategorySelect {
+  font-family: 'Estedad', 'IBM Plex Sans', system-ui, sans-serif;
 }
 
 .icon-card:hover .icon-name {

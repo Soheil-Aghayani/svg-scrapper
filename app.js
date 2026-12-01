@@ -40,6 +40,17 @@ const selectedCountText = document.getElementById('selectedCountText');
 const toastContainer = document.getElementById('toastContainer');
 const FARSIFY_SVG_BASE_URL = 'https://farsifyui.ir/brand-logos';
 
+function syncPersianInputFont(input) {
+  input.lang = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/.test(input.value) ? 'fa' : 'en';
+}
+
+[urlInput, filterInput].forEach(input => {
+  syncPersianInputFont(input);
+  input.addEventListener('input', () => syncPersianInputFont(input));
+});
+
+if (farsifyCategorySelect) farsifyCategorySelect.lang = 'fa';
+
 // Modal DOM References
 const codeModalOverlay = document.getElementById('codeModalOverlay');
 const modalPreview = document.getElementById('modalPreview');

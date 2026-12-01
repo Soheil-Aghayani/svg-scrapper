@@ -190,6 +190,7 @@ The visual language is deliberate: graphite surfaces, brushed-steel highlights, 
 
 ## Data, licensing, and responsible use
 
+- Persian text in the browser UI uses the locally hosted Estedad 8.5 variable font. It is licensed under SIL OFL 1.1; see [`assets/fonts/README.md`](assets/fonts/README.md) and [`public/fonts/OFL-Estedad.txt`](public/fonts/OFL-Estedad.txt).
 - Catalogs and search results come from the public [Iconify API](https://iconify.design/docs/api/).
 - The browser, command-line tools, and MCP fetch SVGs from the [public Iconify API](https://iconify.design/docs/api/). Legacy AllSVGIcons URLs are treated only as collection-name aliases.
 - The browser and MCP read the public [Farsify Iranian-logo catalog](https://farsifyui.ir/logos) and request the selected SVG directly from Farsify. The local JSON contains catalog metadata, not copies of all 417 SVG files.
