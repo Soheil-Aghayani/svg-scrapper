@@ -19,6 +19,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
+    "logos:mirror:farsify": "node scripts/mirror-farsify-logos.mjs",
     "mcp:install": "npm --prefix mcp-server ci",
     "mcp:setup:codex": "powershell -NoProfile -ExecutionPolicy Bypass -File mcp-server/setup-codex.ps1"
   },

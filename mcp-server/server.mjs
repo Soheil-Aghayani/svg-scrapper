@@ -5,6 +5,7 @@ import * as z from "zod/v4";
 
 const apiRoot = "https://api.iconify.design";
 const farsifySvgRoot = "https://farsifyui.ir/brand-logos";
+const farsifyLocalAssetRoot = new URL("../public/brands/farsify/", import.meta.url);
 const farsifyCatalog = JSON.parse(
   await readFile(new URL("../public/farsify-logos.json", import.meta.url), "utf8"),
 );
@@ -14,7 +15,7 @@ const server = new McpServer({
   name: "svg-scrapper-icons",
   version: "0.1.0",
   instructions:
-    "Search Iconify and the Farsify Iranian-brand catalog, and fetch individual SVGs from either source. Prefer the Solar collection when a consistent line icon is requested. Iranian brand marks belong to their respective owners; check their terms before redistribution. Keep searches focused and avoid unnecessary bulk downloads.",
+    "Search Iconify and the local Farsify Iranian-brand catalog. Farsify logo SVGs are read from this repository's local snapshot. Prefer the Solar collection when a consistent line icon is requested. Iranian brand marks belong to their respective owners; check their terms before redistribution.",
 });
 
 function textResult(value) {
@@ -49,16 +50,12 @@ function normalizeSearchText(value) {
 
 async function getFarsifySvg(slug, variant) {
   const url = `${farsifySvgRoot}/${variant}/${encodeURIComponent(slug)}.svg`;
-  const response = await fetch(url, {
-    headers: { accept: "image/svg+xml", "user-agent": "svg-scrapper-icons-mcp/0.1.0" },
-    signal: AbortSignal.timeout(12000),
-  });
-  if (!response.ok) throw new Error(`Farsify logo request failed (${response.status}).`);
-  const svg = await response.text();
+  const assetPath = `public/brands/farsify/${variant}/${slug}.svg`;
+  const svg = await readFile(new URL(`${variant}/${encodeURIComponent(slug)}.svg`, farsifyLocalAssetRoot), "utf8");
   if (!/<svg\b/i.test(svg) || /<(?:script|foreignObject)\b/i.test(svg)) {
-    throw new Error("Farsify did not return a safe SVG logo.");
+    throw new Error("The local Farsify snapshot does not contain a safe SVG logo.");
   }
-  return { url, svg };
+  return { url, assetPath, svg };
 }
 
 server.registerTool(
@@ -180,7 +177,8 @@ server.registerTool(
           name: logo.name,
           category: logo.category,
           categoryLabel: logo.categoryLabel,
-          svgUrl: `${farsifySvgRoot}/${variant}/${encodeURIComponent(logo.slug)}.svg`,
+          assetPath: `public/brands/farsify/${variant}/${logo.slug}.svg`,
+          sourceUrl: `${farsifySvgRoot}/${variant}/${encodeURIComponent(logo.slug)}.svg`,
         })),
         source: farsifyCatalog.source,
         terms: farsifyCatalog.terms,
@@ -212,6 +210,7 @@ server.registerTool(
         categoryLabel: logo.categoryLabel,
         variant,
         svgUrl: url,
+        assetPath,
         svg,
         terms: farsifyCatalog.terms,
       }));

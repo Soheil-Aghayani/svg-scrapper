@@ -38,7 +38,19 @@ const gridContainer = document.getElementById('gridContainer');
 const statusText = document.getElementById('statusText');
 const selectedCountText = document.getElementById('selectedCountText');
 const toastContainer = document.getElementById('toastContainer');
-const FARSIFY_SVG_BASE_URL = 'https://farsifyui.ir/brand-logos';
+const FARSIFY_LOCAL_ASSET_BASE = './brands/farsify';
+
+function getLocalFarsifyLogoUrl(slug, variant) {
+  return new URL(`${FARSIFY_LOCAL_ASSET_BASE}/${variant}/${encodeURIComponent(slug)}.svg`, document.baseURI).href;
+}
+
+function isLocalFarsifyLogoUrl(url) {
+  const assetBase = new URL(`${FARSIFY_LOCAL_ASSET_BASE}/`, document.baseURI);
+  const relativePath = url.pathname.startsWith(assetBase.pathname)
+    ? url.pathname.slice(assetBase.pathname.length)
+    : '';
+  return url.origin === assetBase.origin && /^(color|mono)\/[a-z0-9-]+\.svg$/.test(relativePath);
+}
 
 function syncPersianInputFont(input) {
   input.lang = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/.test(input.value) ? 'fa' : 'en';
@@ -466,7 +478,7 @@ async function loadFarsifyLogos(query = '') {
         categoryLabel: logo.categoryLabel,
         packPrefix: `farsify-${state.farsifyVariant}`,
         variant: state.farsifyVariant,
-        svgUrl: `${FARSIFY_SVG_BASE_URL}/${state.farsifyVariant}/${encodeURIComponent(logo.slug)}.svg`,
+        svgUrl: getLocalFarsifyLogoUrl(logo.slug, state.farsifyVariant),
         svgText: '',
         paths: [],
         selected: previouslySelected.has(logo.slug),
@@ -476,7 +488,7 @@ async function loadFarsifyLogos(query = '') {
     state.filteredIcons = [...icons];
     state.isLoading = false;
     renderGrid();
-    statusText.textContent = `Loaded ${icons.length} of ${catalog.logoCount} Iranian logos from Farsify.`;
+    statusText.textContent = `Loaded ${icons.length} of ${catalog.logoCount} Iranian logos from the local repository snapshot.`;
   } catch (error) {
     state.isLoading = false;
     gridContainer.innerHTML = `
@@ -527,8 +539,8 @@ async function ensureIconSvg(icon) {
   if (icon.svgPromise) return icon.svgPromise;
 
   const url = new URL(icon.svgUrl);
-  if (url.origin !== 'https://farsifyui.ir' || !/^\/brand-logos\/(color|mono)\/[a-z0-9-]+\.svg$/.test(url.pathname)) {
-    throw new Error('The logo URL is outside the trusted Farsify asset path.');
+  if (!isLocalFarsifyLogoUrl(url)) {
+    throw new Error('The logo URL is outside the local Farsify asset directory.');
   }
 
   icon.svgPromise = (async () => {
