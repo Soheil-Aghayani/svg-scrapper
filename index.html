@@ -93,7 +93,7 @@
           <div><strong>334k+</strong><span>Iconify icons</span></div>
           <div><strong>418</strong><span>Iranian brand marks</span></div>
         </div>
-        <p class="library-info-copy">The Iranian collection includes ۴۱۷ Farsify SVG brands stored locally, plus the Mahoor Gallery logo as a PNG. The PNG is not a vector file.</p>
+        <p class="library-info-copy">The Iranian collection includes 417 Farsify SVG brands stored locally, plus a vector trace of the Mahoor Gallery logo. The original PNG is kept in its brand profile.</p>
         <p class="library-info-copy">Brand marks remain with their owners. Review the relevant terms before redistribution.</p>
         <nav class="library-info-links" aria-label="Logo sources and terms">
           <a href="https://farsifyui.ir/logos" target="_blank" rel="noopener noreferrer">Farsify catalog</a>
@@ -169,7 +169,7 @@
           </optgroup>
 
           <optgroup label="Iranian Brand Logos">
-            <option value="farsify-logos">Iranian Logos · Farsify (417) + local (1)</option>
+            <option value="farsify-logos">Iranian Logos · Farsify (417) + Mahoor Gallery (1)</option>
           </optgroup>
 
           <optgroup label="Emojis & Gaming">
@@ -400,47 +400,50 @@
     </div>
   </aside>
 
-  <dialog id="localBrandDialog" class="local-brand-dialog" aria-labelledby="localBrandDialogTitle">
-    <article class="local-brand-dialog-card">
-      <header class="local-brand-dialog-header">
+  <dialog id="brandProfileDialog" class="brand-profile-dialog" aria-labelledby="brandProfileDialogTitle">
+    <article class="brand-profile-dialog-card">
+      <header class="brand-profile-dialog-header">
         <div>
-          <span class="local-brand-dialog-kicker">LOCAL BRAND · PNG</span>
-          <h2 id="localBrandDialogTitle" lang="fa" dir="rtl"></h2>
+          <span class="brand-profile-dialog-kicker" lang="fa" dir="rtl">پروفایل برند ایرانی</span>
+          <h2 id="brandProfileDialogTitle" lang="fa" dir="rtl"></h2>
         </div>
-        <button id="localBrandDialogCloseIcon" class="modal-close-btn" type="button" aria-label="Close brand details" title="Close">
+        <button id="brandProfileDialogCloseIcon" class="modal-close-btn" type="button" aria-label="Close brand profile" title="Close">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
             <path d="m18 6-12 12M6 6l12 12"></path>
           </svg>
         </button>
       </header>
-      <div class="local-brand-dialog-content">
-        <div class="local-brand-dialog-preview">
-          <img id="localBrandDialogImage" alt="" lang="fa" />
+      <div class="brand-profile-dialog-content">
+        <div class="brand-profile-dialog-preview">
+          <img id="brandProfileDialogImage" alt="" lang="fa" />
         </div>
-        <div class="local-brand-dialog-copy">
-          <p id="localBrandDialogDescription" lang="fa" dir="rtl"></p>
-          <dl class="local-brand-metadata">
-            <div><dt>File format</dt><dd id="localBrandDialogFormat">PNG · Raster, not vector</dd></div>
-            <div><dt>Repository path</dt><dd><code id="localBrandDialogPath"></code></dd></div>
-            <div><dt>Official logo file</dt><dd><a id="localBrandDialogSource" target="_blank" rel="noopener noreferrer">Open original source</a></dd></div>
-            <div><dt>Brand website</dt><dd><a id="localBrandDialogWebsite" target="_blank" rel="noopener noreferrer"></a></dd></div>
+        <div class="brand-profile-dialog-copy">
+          <p id="brandProfileDialogDescription" lang="fa" dir="rtl"></p>
+          <dl class="brand-profile-metadata">
+            <div><dt lang="fa">دسته‌بندی</dt><dd id="brandProfileDialogCategory" lang="fa" dir="rtl"></dd></div>
+            <div><dt lang="fa">منبع مجموعه</dt><dd id="brandProfileDialogSourceLabel" lang="fa" dir="rtl"></dd></div>
+            <div><dt lang="fa">قالب فایل</dt><dd id="brandProfileDialogFormat"></dd></div>
+            <div><dt lang="fa">مسیر فایل در مخزن</dt><dd><code id="brandProfileDialogPath"></code></dd></div>
+            <div id="brandProfileDialogOriginalPathRow"><dt lang="fa">فایل اصلی ذخیره‌شده</dt><dd><code id="brandProfileDialogOriginalPath"></code></dd></div>
+            <div id="brandProfileDialogSourceRow"><dt lang="fa">منبع لوگو</dt><dd><a id="brandProfileDialogSource" target="_blank" rel="noopener noreferrer"></a></dd></div>
+            <div id="brandProfileDialogWebsiteRow"><dt lang="fa">وب‌سایت</dt><dd><a id="brandProfileDialogWebsite" target="_blank" rel="noopener noreferrer"></a></dd></div>
           </dl>
-          <p class="local-brand-rights-note">The logo remains the property of Mahoor Gallery. This repository stores the source as PNG; it is not editable vector artwork.</p>
+          <p id="brandProfileDialogNote" class="brand-profile-rights-note" lang="fa" dir="rtl"></p>
         </div>
       </div>
-      <footer class="local-brand-dialog-actions">
-        <a id="localBrandDialogDownload" class="btn btn-primary btn-sm" download>
+      <footer class="brand-profile-dialog-actions">
+        <a id="brandProfileDialogDownload" class="btn btn-primary btn-sm" download>
           <svg class="btn-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
             <path d="m7 10 5 5 5-5M12 15V3"></path>
           </svg>
-          <span>Download PNG</span>
+          <span id="brandProfileDialogDownloadLabel">Download logo</span>
         </a>
-        <button id="localBrandDialogClose" class="btn btn-secondary btn-sm" type="button">
+        <button id="brandProfileDialogClose" class="btn btn-secondary btn-sm" type="button">
           <svg class="btn-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
             <path d="m18 6-12 12M6 6l12 12"></path>
           </svg>
-          <span>Close</span>
+          <span lang="fa">بستن</span>
         </button>
       </footer>
     </article>

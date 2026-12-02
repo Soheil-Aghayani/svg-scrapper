@@ -40,17 +40,27 @@ const statusText = document.getElementById('statusText');
 const selectedCountText = document.getElementById('selectedCountText');
 const toastContainer = document.getElementById('toastContainer');
 const libraryInfoMenu = document.getElementById('libraryInfoMenu');
-const localBrandDialog = document.getElementById('localBrandDialog');
-const localBrandDialogTitle = document.getElementById('localBrandDialogTitle');
-const localBrandDialogImage = document.getElementById('localBrandDialogImage');
-const localBrandDialogDescription = document.getElementById('localBrandDialogDescription');
-const localBrandDialogPath = document.getElementById('localBrandDialogPath');
-const localBrandDialogSource = document.getElementById('localBrandDialogSource');
-const localBrandDialogWebsite = document.getElementById('localBrandDialogWebsite');
-const localBrandDialogDownload = document.getElementById('localBrandDialogDownload');
-const localBrandDialogCloseIcon = document.getElementById('localBrandDialogCloseIcon');
-const localBrandDialogClose = document.getElementById('localBrandDialogClose');
+const brandProfileDialog = document.getElementById('brandProfileDialog');
+const brandProfileDialogTitle = document.getElementById('brandProfileDialogTitle');
+const brandProfileDialogImage = document.getElementById('brandProfileDialogImage');
+const brandProfileDialogDescription = document.getElementById('brandProfileDialogDescription');
+const brandProfileDialogPath = document.getElementById('brandProfileDialogPath');
+const brandProfileDialogSource = document.getElementById('brandProfileDialogSource');
+const brandProfileDialogWebsite = document.getElementById('brandProfileDialogWebsite');
+const brandProfileDialogDownload = document.getElementById('brandProfileDialogDownload');
+const brandProfileDialogCloseIcon = document.getElementById('brandProfileDialogCloseIcon');
+const brandProfileDialogClose = document.getElementById('brandProfileDialogClose');
+const brandProfileDialogCategory = document.getElementById('brandProfileDialogCategory');
+const brandProfileDialogSourceLabel = document.getElementById('brandProfileDialogSourceLabel');
+const brandProfileDialogFormat = document.getElementById('brandProfileDialogFormat');
+const brandProfileDialogOriginalPath = document.getElementById('brandProfileDialogOriginalPath');
+const brandProfileDialogOriginalPathRow = document.getElementById('brandProfileDialogOriginalPathRow');
+const brandProfileDialogSourceRow = document.getElementById('brandProfileDialogSourceRow');
+const brandProfileDialogWebsiteRow = document.getElementById('brandProfileDialogWebsiteRow');
+const brandProfileDialogNote = document.getElementById('brandProfileDialogNote');
+const brandProfileDialogDownloadLabel = document.getElementById('brandProfileDialogDownloadLabel');
 const FARSIFY_LOCAL_ASSET_BASE = './brands/farsify';
+const LOCAL_BRAND_ASSET_BASE = './brands/local';
 let liveSearchTimer = null;
 
 function beginCatalogRequest() {
@@ -89,6 +99,14 @@ function isLocalFarsifyLogoUrl(url) {
     ? url.pathname.slice(assetBase.pathname.length)
     : '';
   return url.origin === assetBase.origin && /^(color|mono)\/[a-z0-9-]+\.svg$/.test(relativePath);
+}
+
+function isLocalBrandSvgUrl(url) {
+  const assetBase = new URL(`${LOCAL_BRAND_ASSET_BASE}/`, document.baseURI);
+  const relativePath = url.pathname.startsWith(assetBase.pathname)
+    ? url.pathname.slice(assetBase.pathname.length)
+    : '';
+  return url.origin === assetBase.origin && /^[a-z0-9-]+\.svg$/.test(relativePath);
 }
 
 function syncPersianInputFont(input) {
@@ -486,13 +504,21 @@ async function loadIranianBrandCatalog() {
       option.lang = 'fa';
       farsifyCategorySelect.appendChild(option);
     });
-    if (localBrandCatalog.brands.length > 0) {
+    const localCategoryCounts = new Map();
+    localBrandCatalog.brands.forEach(brand => {
+      if (!brand.category) return;
+      const current = localCategoryCounts.get(brand.category) || { label: brand.categoryLabel || brand.category, count: 0 };
+      current.count += 1;
+      localCategoryCounts.set(brand.category, current);
+    });
+    localCategoryCounts.forEach((category, id) => {
+      if ([...farsifyCategorySelect.options].some(option => option.value === id)) return;
       const option = document.createElement('option');
-      option.value = 'local';
-      option.textContent = `${localBrandCatalog.label || 'افزوده‌های محلی'} (${localBrandCatalog.brands.length})`;
+      option.value = id;
+      option.textContent = `${category.label} (${category.count})`;
       option.lang = 'fa';
       farsifyCategorySelect.appendChild(option);
-    }
+    });
   }
   return catalog;
 }
@@ -517,19 +543,29 @@ async function loadIranianBrandLogos(query = '', requestId = beginCatalogRequest
     const categoryFilter = state.farsifyCategory;
     const localBrands = catalog.localBrands.map(logo => ({ ...logo, sourceType: 'local' }));
     const logos = [
-      ...catalog.logos.map(logo => ({ ...logo, assetType: 'svg', sourceType: 'farsify' })),
+      ...catalog.logos.map(logo => ({
+        ...logo,
+        assetType: 'svg',
+        format: 'SVG',
+        sourceType: 'farsify',
+        sourceLabel: 'کتابخانهٔ فارسی‌فای',
+        sourceUrl: 'https://farsifyui.ir/logos',
+      })),
       ...localBrands,
     ];
     const icons = logos
       .filter(logo => categoryFilter === 'all' || logo.category === categoryFilter)
       .filter(logo => {
         if (!normalizedQuery) return true;
-        const searchableText = normalizeSearchText(`${logo.name} ${logo.slug} ${logo.categoryLabel} ${logo.format || ''}`);
+        const searchableText = normalizeSearchText(`${logo.name} ${logo.slug} ${logo.categoryLabel} ${logo.format || ''} ${(logo.searchTerms || []).join(' ')}`);
         return searchableText.includes(normalizedQuery);
       })
       .sort((a, b) => a.name.localeCompare(b.name, 'fa'))
       .map(logo => {
         const isRaster = logo.assetType === 'raster';
+        const isLocal = logo.sourceType === 'local';
+        const assetUrl = isRaster || isLocal ? new URL(logo.assetPath, document.baseURI).href : '';
+        const svgUrl = isRaster ? '' : isLocal ? assetUrl : getLocalFarsifyLogoUrl(logo.slug, state.farsifyVariant);
         return {
           name: logo.slug,
           shortName: logo.name,
@@ -537,17 +573,21 @@ async function loadIranianBrandLogos(query = '', requestId = beginCatalogRequest
           slug: logo.slug,
           category: logo.category,
           categoryLabel: logo.categoryLabel,
-          packPrefix: isRaster ? 'local-iranian-brand' : `farsify-${state.farsifyVariant}`,
-          variant: isRaster ? null : state.farsifyVariant,
+          packPrefix: isLocal ? 'local-iranian-brand' : `farsify-${state.farsifyVariant}`,
+          variant: isRaster ? null : isLocal ? 'color' : state.farsifyVariant,
           assetType: logo.assetType,
-          format: logo.format || '',
-          previewUrl: isRaster ? new URL(logo.assetPath, document.baseURI).href : '',
-          svgUrl: isRaster ? '' : getLocalFarsifyLogoUrl(logo.slug, state.farsifyVariant),
-          fileName: logo.fileName || '',
-          repositoryPath: logo.repositoryPath || '',
+          format: logo.format || 'SVG',
+          previewUrl: isRaster || isLocal ? assetUrl : '',
+          svgUrl,
+          fileName: logo.fileName || `${logo.slug}.${isRaster ? 'png' : 'svg'}`,
+          repositoryPath: logo.repositoryPath || (isLocal ? '' : `public/brands/farsify/${state.farsifyVariant}/${logo.slug}.svg`),
+          sourceType: logo.sourceType,
+          sourceLabel: logo.sourceLabel || (isLocal ? 'افزودهٔ محلی' : 'کتابخانهٔ فارسی‌فای'),
+          sourceAssetPath: logo.sourceAssetPath || '',
           sourceUrl: logo.sourceUrl || '',
           websiteUrl: logo.websiteUrl || '',
           description: logo.description || '',
+          rightsNote: logo.rightsNote || '',
           svgText: '',
           paths: [],
           selected: !isRaster && previouslySelected.has(logo.slug),
@@ -610,8 +650,8 @@ async function ensureIconSvg(icon) {
   if (icon.svgPromise) return icon.svgPromise;
 
   const url = new URL(icon.svgUrl);
-  if (!isLocalFarsifyLogoUrl(url)) {
-    throw new Error('The logo URL is outside the local Farsify asset directory.');
+  if (!isLocalFarsifyLogoUrl(url) && !isLocalBrandSvgUrl(url)) {
+    throw new Error('The logo URL is outside the local Iranian brand asset directories.');
   }
 
   icon.svgPromise = (async () => {
@@ -968,6 +1008,16 @@ function handleSearchAndLoad(requestId = beginCatalogRequest()) {
   if (isCurrentCatalogRequest(requestId)) resetSearchResults();
 }
 
+function brandProfileButtonMarkup(cardName) {
+  return `<button class="card-action-btn brand-profile-info-btn" type="button" title="View brand profile" aria-label="Open profile for ${cardName}">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" aria-hidden="true">
+      <circle cx="12" cy="12" r="10"></circle>
+      <path d="M12 17V11"></path>
+      <path stroke-linejoin="round" d="M12 8H12.0001"></path>
+    </svg>
+  </button>`;
+}
+
 // Render Grid Cards
 function renderGrid() {
   if (state.filteredIcons.length === 0) {
@@ -989,6 +1039,7 @@ function renderGrid() {
 
   displayIcons.forEach((icon, idx) => {
     const isRaster = icon.assetType === 'raster';
+    const hasBrandProfile = icon.sourceType === 'farsify' || icon.sourceType === 'local';
     const card = document.createElement('div');
     card.className = `icon-card ${icon.selected ? 'selected' : ''} ${isRaster ? 'raster-brand-card' : ''}`;
     card.dataset.index = idx;
@@ -1008,6 +1059,7 @@ function renderGrid() {
       ? `<img class="brand-svg-preview ${icon.variant === 'mono' ? 'is-mono' : ''} ${isRaster ? 'is-raster' : ''}" src="${escapeHtml(previewUrl)}" loading="lazy" decoding="async" alt="${cardName}" lang="fa" />`
       : styledSvg;
     const inBasket = isIconInBasket(icon);
+    const profileAction = hasBrandProfile ? brandProfileButtonMarkup(cardName) : '';
     const selectionMarkup = isRaster
       ? `<span class="icon-card-format-badge">${escapeHtml(icon.format || 'PNG')}</span>`
       : `<div class="icon-card-check" title="Toggle selection">
@@ -1017,13 +1069,7 @@ function renderGrid() {
         </div>`;
     const cardActionsMarkup = isRaster
       ? `<div class="card-corner-actions">
-          <button class="card-action-btn local-brand-info-btn" type="button" title="View logo details" aria-label="View details for ${cardName}">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" aria-hidden="true">
-              <circle cx="12" cy="12" r="10"></circle>
-              <path d="M12 17V11"></path>
-              <path stroke-linejoin="round" d="M12 8h.0001"></path>
-            </svg>
-          </button>
+          ${profileAction}
           <a class="card-action-btn download-png-btn" href="${escapeHtml(previewUrl)}" download="${escapeHtml(icon.fileName || 'brand-logo.png')}" title="Download PNG" aria-label="Download ${cardName} as PNG">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
@@ -1032,6 +1078,7 @@ function renderGrid() {
           </a>
         </div>`
       : `<div class="card-corner-actions">
+          ${profileAction}
           <button class="card-action-btn basket-btn ${inBasket ? 'in-basket' : ''}" title="${inBasket ? 'Remove from Basket' : 'Add to Basket'}" type="button">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="${inBasket ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
               <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
@@ -1072,7 +1119,7 @@ function renderGrid() {
     card.addEventListener('click', (e) => {
       if (e.target.closest('.card-action-btn') || e.target.closest('.icon-card-check')) return;
       if (isRaster) {
-        openLocalBrandDetails(icon);
+        openBrandProfile(icon);
         return;
       }
       void runWithLoadedSvg(icon, () => {
@@ -1124,11 +1171,11 @@ function renderGrid() {
       });
     }
 
-    const localBrandInfoBtn = card.querySelector('.local-brand-info-btn');
-    if (localBrandInfoBtn) {
-      localBrandInfoBtn.addEventListener('click', (e) => {
+    const brandProfileInfoBtn = card.querySelector('.brand-profile-info-btn');
+    if (brandProfileInfoBtn) {
+      brandProfileInfoBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        openLocalBrandDetails(icon);
+        openBrandProfile(icon);
       });
     }
 
@@ -1139,36 +1186,57 @@ function renderGrid() {
   updateSelectedCount();
 }
 
-function openLocalBrandDetails(icon) {
-  if (!icon || icon.assetType !== 'raster' || !localBrandDialog) return;
+function openBrandProfile(icon) {
+  if (!icon || !icon.sourceType || !brandProfileDialog) return;
 
-  localBrandDialogTitle.textContent = icon.shortName || icon.name || 'Local brand';
-  localBrandDialogTitle.lang = 'fa';
-  localBrandDialogImage.src = icon.previewUrl;
-  localBrandDialogImage.alt = icon.shortName || icon.name || 'Local brand logo';
-  localBrandDialogDescription.textContent = icon.description;
-  localBrandDialogDescription.lang = 'fa';
-  localBrandDialogPath.textContent = icon.repositoryPath;
-  localBrandDialogSource.href = icon.sourceUrl;
-  localBrandDialogWebsite.href = icon.websiteUrl;
-  localBrandDialogWebsite.textContent = new URL(icon.websiteUrl).hostname;
-  localBrandDialogDownload.href = icon.previewUrl;
-  localBrandDialogDownload.download = icon.fileName;
+  const isLocal = icon.sourceType === 'local';
+  const isRaster = icon.assetType === 'raster';
+  const sourceUrl = icon.sourceUrl || '';
+  const websiteUrl = icon.websiteUrl || '';
+  const sourceAssetPath = icon.sourceAssetPath || '';
+  const name = icon.shortName || icon.name || 'Iranian brand';
 
-  if (!localBrandDialog.open) localBrandDialog.showModal();
+  brandProfileDialogTitle.textContent = name;
+  brandProfileDialogTitle.lang = 'fa';
+  brandProfileDialogCategory.textContent = icon.categoryLabel || 'دسته‌بندی ثبت نشده';
+  brandProfileDialogSourceLabel.textContent = icon.sourceLabel || (isLocal ? 'افزودهٔ محلی' : 'فهرست فارسی‌فای');
+  brandProfileDialogFormat.textContent = `${icon.format || (isRaster ? 'PNG' : 'SVG')} · ${isRaster ? 'تصویری' : 'برداری'}`;
+  brandProfileDialogImage.src = icon.previewUrl || icon.svgUrl;
+  brandProfileDialogImage.alt = name;
+  brandProfileDialogDescription.textContent = icon.description || `لوگوی «${name}» در دستهٔ «${icon.categoryLabel || 'برندهای ایرانی'}».`;
+  brandProfileDialogDescription.lang = 'fa';
+  brandProfileDialogPath.textContent = icon.repositoryPath;
+  brandProfileDialogOriginalPath.textContent = sourceAssetPath;
+  brandProfileDialogOriginalPathRow.hidden = !sourceAssetPath;
+  brandProfileDialogSourceRow.hidden = !sourceUrl;
+  brandProfileDialogSource.href = sourceUrl;
+  brandProfileDialogSource.textContent = isLocal ? 'فایل اصلی لوگو' : 'کاتالوگ فارسی‌فای';
+  brandProfileDialogWebsiteRow.hidden = !websiteUrl;
+  if (websiteUrl) {
+    brandProfileDialogWebsite.href = websiteUrl;
+    brandProfileDialogWebsite.textContent = new URL(websiteUrl).hostname;
+  }
+  brandProfileDialogNote.textContent = icon.rightsNote || (isLocal
+    ? 'مالکیت این نشان متعلق به صاحب برند است.'
+    : 'این نشان از کاتالوگ فارسی‌فای نگهداری می‌شود و مالکیت آن متعلق به برند است.');
+  brandProfileDialogDownload.href = isRaster ? icon.previewUrl : icon.svgUrl;
+  brandProfileDialogDownload.download = icon.fileName;
+  brandProfileDialogDownloadLabel.textContent = `دانلود ${isRaster ? 'PNG' : 'SVG'}`;
+
+  if (!brandProfileDialog.open) brandProfileDialog.showModal();
 }
 
-if (localBrandDialogCloseIcon) {
-  localBrandDialogCloseIcon.addEventListener('click', () => localBrandDialog.close());
+if (brandProfileDialogCloseIcon) {
+  brandProfileDialogCloseIcon.addEventListener('click', () => brandProfileDialog.close());
 }
 
-if (localBrandDialogClose) {
-  localBrandDialogClose.addEventListener('click', () => localBrandDialog.close());
+if (brandProfileDialogClose) {
+  brandProfileDialogClose.addEventListener('click', () => brandProfileDialog.close());
 }
 
-if (localBrandDialog) {
-  localBrandDialog.addEventListener('click', event => {
-    if (event.target === localBrandDialog) localBrandDialog.close();
+if (brandProfileDialog) {
+  brandProfileDialog.addEventListener('click', event => {
+    if (event.target === brandProfileDialog) brandProfileDialog.close();
   });
 }
 
