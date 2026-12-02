@@ -68,6 +68,41 @@
         <p>Search, customize &amp; download 334k+ SVG icons from Iconify collections</p>
       </div>
     </div>
+
+    <details class="library-info-menu" id="libraryInfoMenu">
+      <summary class="library-info-trigger" aria-label="Library details" title="Library details">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" aria-hidden="true">
+          <path d="M20 7H4"></path>
+          <path d="M20 12H4"></path>
+          <path d="M20 17H4"></path>
+        </svg>
+      </summary>
+      <section class="library-info-panel" aria-labelledby="libraryInfoTitle">
+        <div class="library-info-heading">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M12 17V11"></path>
+            <path stroke-linejoin="round" d="M12 8h.0001"></path>
+          </svg>
+          <div>
+            <h2 id="libraryInfoTitle">Library details</h2>
+            <p>Sources and local files</p>
+          </div>
+        </div>
+        <div class="library-info-stats">
+          <div><strong>334k+</strong><span>Iconify icons</span></div>
+          <div><strong>418</strong><span>Iranian brand marks</span></div>
+        </div>
+        <p class="library-info-copy">The Iranian collection includes ۴۱۷ Farsify SVG brands stored locally, plus the Mahoor Gallery logo as a PNG. The PNG is not a vector file.</p>
+        <p class="library-info-copy">Brand marks remain with their owners. Review the relevant terms before redistribution.</p>
+        <nav class="library-info-links" aria-label="Logo sources and terms">
+          <a href="https://farsifyui.ir/logos" target="_blank" rel="noopener noreferrer">Farsify catalog</a>
+          <a href="https://farsifyui.ir/terms" target="_blank" rel="noopener noreferrer">Farsify logo terms</a>
+          <a href="https://mahoorgalllery.ir/" target="_blank" rel="noopener noreferrer">Mahoor Gallery</a>
+          <a href="https://github.com/Soheil-Aghayani/svg-scrapper" target="_blank" rel="noopener noreferrer">GitHub repository</a>
+        </nav>
+      </section>
+    </details>
   </header>
 
   <!-- Main Container -->
@@ -134,7 +169,7 @@
           </optgroup>
 
           <optgroup label="Iranian Brand Logos">
-            <option value="farsify-logos">Iranian Logos · Farsify (417)</option>
+            <option value="farsify-logos">Iranian Logos · Farsify (417) + local (1)</option>
           </optgroup>
 
           <optgroup label="Emojis & Gaming">
@@ -179,7 +214,7 @@
           </select>
         </label>
         <label class="farsify-control">
-          <span>Logo version</span>
+          <span>Farsify SVG version</span>
           <select id="farsifyVariantSelect" class="preset-select" aria-label="Choose logo color variant">
             <option value="color">Color</option>
             <option value="mono">Monochrome</option>
@@ -364,6 +399,52 @@
       <!-- Icon Chips rendered dynamically -->
     </div>
   </aside>
+
+  <dialog id="localBrandDialog" class="local-brand-dialog" aria-labelledby="localBrandDialogTitle">
+    <article class="local-brand-dialog-card">
+      <header class="local-brand-dialog-header">
+        <div>
+          <span class="local-brand-dialog-kicker">LOCAL BRAND · PNG</span>
+          <h2 id="localBrandDialogTitle" lang="fa" dir="rtl"></h2>
+        </div>
+        <button id="localBrandDialogCloseIcon" class="modal-close-btn" type="button" aria-label="Close brand details" title="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="m18 6-12 12M6 6l12 12"></path>
+          </svg>
+        </button>
+      </header>
+      <div class="local-brand-dialog-content">
+        <div class="local-brand-dialog-preview">
+          <img id="localBrandDialogImage" alt="" lang="fa" />
+        </div>
+        <div class="local-brand-dialog-copy">
+          <p id="localBrandDialogDescription" lang="fa" dir="rtl"></p>
+          <dl class="local-brand-metadata">
+            <div><dt>File format</dt><dd id="localBrandDialogFormat">PNG · Raster, not vector</dd></div>
+            <div><dt>Repository path</dt><dd><code id="localBrandDialogPath"></code></dd></div>
+            <div><dt>Official logo file</dt><dd><a id="localBrandDialogSource" target="_blank" rel="noopener noreferrer">Open original source</a></dd></div>
+            <div><dt>Brand website</dt><dd><a id="localBrandDialogWebsite" target="_blank" rel="noopener noreferrer"></a></dd></div>
+          </dl>
+          <p class="local-brand-rights-note">The logo remains the property of Mahoor Gallery. This repository stores the source as PNG; it is not editable vector artwork.</p>
+        </div>
+      </div>
+      <footer class="local-brand-dialog-actions">
+        <a id="localBrandDialogDownload" class="btn btn-primary btn-sm" download>
+          <svg class="btn-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <path d="m7 10 5 5 5-5M12 15V3"></path>
+          </svg>
+          <span>Download PNG</span>
+        </a>
+        <button id="localBrandDialogClose" class="btn btn-secondary btn-sm" type="button">
+          <svg class="btn-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="m18 6-12 12M6 6l12 12"></path>
+          </svg>
+          <span>Close</span>
+        </button>
+      </footer>
+    </article>
+  </dialog>
 
   <!-- Multi-Icon Bundle Exporter Modal -->
   <div id="basketModalOverlay" class="modal-overlay" aria-hidden="true">

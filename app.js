@@ -38,6 +38,17 @@ const gridContainer = document.getElementById('gridContainer');
 const statusText = document.getElementById('statusText');
 const selectedCountText = document.getElementById('selectedCountText');
 const toastContainer = document.getElementById('toastContainer');
+const libraryInfoMenu = document.getElementById('libraryInfoMenu');
+const localBrandDialog = document.getElementById('localBrandDialog');
+const localBrandDialogTitle = document.getElementById('localBrandDialogTitle');
+const localBrandDialogImage = document.getElementById('localBrandDialogImage');
+const localBrandDialogDescription = document.getElementById('localBrandDialogDescription');
+const localBrandDialogPath = document.getElementById('localBrandDialogPath');
+const localBrandDialogSource = document.getElementById('localBrandDialogSource');
+const localBrandDialogWebsite = document.getElementById('localBrandDialogWebsite');
+const localBrandDialogDownload = document.getElementById('localBrandDialogDownload');
+const localBrandDialogCloseIcon = document.getElementById('localBrandDialogCloseIcon');
+const localBrandDialogClose = document.getElementById('localBrandDialogClose');
 const FARSIFY_LOCAL_ASSET_BASE = './brands/farsify';
 
 function getLocalFarsifyLogoUrl(slug, variant) {
@@ -419,18 +430,25 @@ function escapeHtml(value) {
   })[character]);
 }
 
-async function loadFarsifyCatalog() {
+async function loadIranianBrandCatalog() {
   if (state.farsifyCatalog) return state.farsifyCatalog;
 
-  const catalogUrl = new URL('./farsify-logos.json', document.baseURI);
-  const response = await fetch(catalogUrl);
-  if (!response.ok) throw new Error(`Farsify catalog request failed (${response.status}).`);
+  const [catalogResponse, localBrandResponse] = await Promise.all([
+    fetch(new URL('./farsify-logos.json', document.baseURI)),
+    fetch(new URL('./brands/local-iranian-brands.json', document.baseURI)),
+  ]);
+  if (!catalogResponse.ok) throw new Error(`Farsify catalog request failed (${catalogResponse.status}).`);
+  if (!localBrandResponse.ok) throw new Error(`Local Iranian brand catalog request failed (${localBrandResponse.status}).`);
 
-  const catalog = await response.json();
-  if (!Array.isArray(catalog.logos) || !Array.isArray(catalog.categories)) {
+  const [catalog, localBrandCatalog] = await Promise.all([
+    catalogResponse.json(),
+    localBrandResponse.json(),
+  ]);
+  if (!Array.isArray(catalog.logos) || !Array.isArray(catalog.categories) || !Array.isArray(localBrandCatalog.brands)) {
     throw new Error('Farsify catalog has an unexpected format.');
   }
 
+  catalog.localBrands = localBrandCatalog.brands;
   state.farsifyCatalog = catalog;
   if (farsifyCategorySelect && farsifyCategorySelect.options.length <= 1) {
     catalog.categories.forEach(category => {
@@ -440,55 +458,78 @@ async function loadFarsifyCatalog() {
       option.lang = 'fa';
       farsifyCategorySelect.appendChild(option);
     });
+    if (localBrandCatalog.brands.length > 0) {
+      const option = document.createElement('option');
+      option.value = 'local';
+      option.textContent = `${localBrandCatalog.label || 'افزوده‌های محلی'} (${localBrandCatalog.brands.length})`;
+      option.lang = 'fa';
+      farsifyCategorySelect.appendChild(option);
+    }
   }
   return catalog;
 }
 
-async function loadFarsifyLogos(query = '') {
+async function loadIranianBrandLogos(query = '') {
   state.isLoading = true;
   state.packName = `farsify-${state.farsifyVariant}`;
   gridContainer.innerHTML = `
     <div class="state-container">
       <div class="spinner"></div>
       <div class="state-title">Loading Iranian brand logos...</div>
-      <div class="state-desc">Reading the Farsify catalog. SVGs load only when previewed or selected.</div>
+      <div class="state-desc">Reading the local catalogs. SVGs load only when previewed or selected.</div>
     </div>
   `;
-  statusText.textContent = 'Loading the Farsify logo catalog...';
+  statusText.textContent = 'Loading local Iranian brand logos...';
 
   try {
-    const catalog = await loadFarsifyCatalog();
+    const catalog = await loadIranianBrandCatalog();
     const normalizedQuery = normalizeSearchText(query);
     const previouslySelected = new Set(state.icons.filter(icon => icon.selected).map(icon => icon.slug));
     const categoryFilter = state.farsifyCategory;
-    const icons = catalog.logos
+    const localBrands = catalog.localBrands.map(logo => ({ ...logo, sourceType: 'local' }));
+    const logos = [
+      ...catalog.logos.map(logo => ({ ...logo, assetType: 'svg', sourceType: 'farsify' })),
+      ...localBrands,
+    ];
+    const icons = logos
       .filter(logo => categoryFilter === 'all' || logo.category === categoryFilter)
       .filter(logo => {
         if (!normalizedQuery) return true;
-        const searchableText = normalizeSearchText(`${logo.name} ${logo.slug} ${logo.categoryLabel}`);
+        const searchableText = normalizeSearchText(`${logo.name} ${logo.slug} ${logo.categoryLabel} ${logo.format || ''}`);
         return searchableText.includes(normalizedQuery);
       })
       .sort((a, b) => a.name.localeCompare(b.name, 'fa'))
-      .map(logo => ({
-        name: logo.slug,
-        shortName: logo.name,
-        codeName: logo.slug,
-        slug: logo.slug,
-        category: logo.category,
-        categoryLabel: logo.categoryLabel,
-        packPrefix: `farsify-${state.farsifyVariant}`,
-        variant: state.farsifyVariant,
-        svgUrl: getLocalFarsifyLogoUrl(logo.slug, state.farsifyVariant),
-        svgText: '',
-        paths: [],
-        selected: previouslySelected.has(logo.slug),
-      }));
+      .map(logo => {
+        const isRaster = logo.assetType === 'raster';
+        return {
+          name: logo.slug,
+          shortName: logo.name,
+          codeName: logo.slug,
+          slug: logo.slug,
+          category: logo.category,
+          categoryLabel: logo.categoryLabel,
+          packPrefix: isRaster ? 'local-iranian-brand' : `farsify-${state.farsifyVariant}`,
+          variant: isRaster ? null : state.farsifyVariant,
+          assetType: logo.assetType,
+          format: logo.format || '',
+          previewUrl: isRaster ? new URL(logo.assetPath, document.baseURI).href : '',
+          svgUrl: isRaster ? '' : getLocalFarsifyLogoUrl(logo.slug, state.farsifyVariant),
+          fileName: logo.fileName || '',
+          repositoryPath: logo.repositoryPath || '',
+          sourceUrl: logo.sourceUrl || '',
+          websiteUrl: logo.websiteUrl || '',
+          description: logo.description || '',
+          svgText: '',
+          paths: [],
+          selected: !isRaster && previouslySelected.has(logo.slug),
+        };
+      });
 
     state.icons = icons;
     state.filteredIcons = [...icons];
     state.isLoading = false;
     renderGrid();
-    statusText.textContent = `Loaded ${icons.length} of ${catalog.logoCount} Iranian logos from the local repository snapshot.`;
+    statusText.textContent = `Loaded ${icons.length} of ${logos.length} local Iranian brand marks (${catalog.logoCount} Farsify SVGs + ${localBrands.length} local additions).`;
   } catch (error) {
     state.isLoading = false;
     gridContainer.innerHTML = `
@@ -497,7 +538,7 @@ async function loadFarsifyLogos(query = '') {
         <div class="state-desc">${escapeHtml(error.message || 'Network error occurred.')}</div>
       </div>
     `;
-    statusText.textContent = 'Error loading the Farsify logo catalog.';
+    statusText.textContent = 'Error loading the Iranian logo catalogs.';
   }
 }
 
@@ -848,11 +889,11 @@ function handleSearchAndLoad() {
     if (farsifyOptions) farsifyOptions.hidden = false;
     presetSelect.value = 'farsify-logos';
     urlInput.value = parsed.slug;
-    return loadFarsifyLogos(parsed.slug);
+    return loadIranianBrandLogos(parsed.slug);
   }
 
   if (selectedPack === 'farsify-logos') {
-    return loadFarsifyLogos(query);
+    return loadIranianBrandLogos(query);
   }
 
   // 1. If input is an explicit allsvgicons.com URL:
@@ -898,8 +939,9 @@ function renderGrid() {
   const displayIcons = state.filteredIcons.slice(0, displayLimit);
 
   displayIcons.forEach((icon, idx) => {
+    const isRaster = icon.assetType === 'raster';
     const card = document.createElement('div');
-    card.className = `icon-card ${icon.selected ? 'selected' : ''}`;
+    card.className = `icon-card ${icon.selected ? 'selected' : ''} ${isRaster ? 'raster-brand-card' : ''}`;
     card.dataset.index = idx;
 
     const styledSvg = applySvgStyles(icon.svgText, state.currentColor, state.currentSize);
@@ -912,54 +954,78 @@ function renderGrid() {
       : '');
     const cardName = escapeHtml(icon.shortName || icon.name || 'Icon');
     const cardTitle = escapeHtml(icon.slug || icon.name || 'Icon');
-    const previewMarkup = icon.svgUrl
-      ? `<img class="brand-svg-preview ${icon.variant === 'mono' ? 'is-mono' : ''}" src="${escapeHtml(icon.svgUrl)}" loading="lazy" decoding="async" alt="${cardName}" lang="fa" />`
+    const previewUrl = icon.previewUrl || icon.svgUrl;
+    const previewMarkup = previewUrl
+      ? `<img class="brand-svg-preview ${icon.variant === 'mono' ? 'is-mono' : ''} ${isRaster ? 'is-raster' : ''}" src="${escapeHtml(previewUrl)}" loading="lazy" decoding="async" alt="${cardName}" lang="fa" />`
       : styledSvg;
-
     const inBasket = isIconInBasket(icon);
+    const selectionMarkup = isRaster
+      ? `<span class="icon-card-format-badge">${escapeHtml(icon.format || 'PNG')}</span>`
+      : `<div class="icon-card-check" title="Toggle selection">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>`;
+    const cardActionsMarkup = isRaster
+      ? `<div class="card-corner-actions">
+          <button class="card-action-btn local-brand-info-btn" type="button" title="View logo details" aria-label="View details for ${cardName}">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M12 17V11"></path>
+              <path stroke-linejoin="round" d="M12 8h.0001"></path>
+            </svg>
+          </button>
+          <a class="card-action-btn download-png-btn" href="${escapeHtml(previewUrl)}" download="${escapeHtml(icon.fileName || 'brand-logo.png')}" title="Download PNG" aria-label="Download ${cardName} as PNG">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <path d="m7 10 5 5 5-5M12 15V3"></path>
+            </svg>
+          </a>
+        </div>`
+      : `<div class="card-corner-actions">
+          <button class="card-action-btn basket-btn ${inBasket ? 'in-basket' : ''}" title="${inBasket ? 'Remove from Basket' : 'Add to Basket'}" type="button">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="${inBasket ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+              <path d="M3 6h18"></path>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+          </button>
+          <button class="card-action-btn inspect-btn" title="Inspect & Code Formats" type="button">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+          </button>
+          <button class="card-action-btn download-btn" title="Save .svg directly" type="button">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+          </button>
+        </div>`;
 
     card.innerHTML = `
       ${badgeMarkup}
-      <div class="icon-card-check" title="Toggle selection">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
-          <polyline points="20 6 9 17 4 12"></polyline>
-        </svg>
-      </div>
-      <div class="card-corner-actions">
-        <button class="card-action-btn basket-btn ${inBasket ? 'in-basket' : ''}" title="${inBasket ? 'Remove from Basket' : 'Add to Basket'}" type="button">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="${inBasket ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
-            <path d="M3 6h18"></path>
-            <path d="M16 10a4 4 0 0 1-8 0"></path>
-          </svg>
-        </button>
-        <button class="card-action-btn inspect-btn" title="Inspect & Code Formats" type="button">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="16 18 22 12 16 6"></polyline>
-            <polyline points="8 6 2 12 8 18"></polyline>
-          </svg>
-        </button>
-        <button class="card-action-btn download-btn" title="Save .svg directly" type="button">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-            <polyline points="7 10 12 15 17 10"></polyline>
-            <line x1="12" y1="15" x2="12" y2="3"></line>
-          </svg>
-        </button>
-      </div>
+      ${selectionMarkup}
+      ${cardActionsMarkup}
       <div class="icon-preview">${previewMarkup}</div>
       <div class="icon-name ${icon.categoryLabel ? 'farsify-icon-name' : ''}" dir="${icon.categoryLabel ? 'rtl' : 'ltr'}" ${icon.categoryLabel ? 'lang="fa"' : ''} title="${cardTitle}">${cardName}</div>
-      <div class="card-copied-indicator">
+      ${isRaster ? '' : `<div class="card-copied-indicator">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="20 6 9 17 4 12"></polyline>
         </svg>
         <span>Copied!</span>
-      </div>
+      </div>`}
     `;
 
     // Click anywhere on card body to 1-Click Copy in active format!
     card.addEventListener('click', (e) => {
       if (e.target.closest('.card-action-btn') || e.target.closest('.icon-card-check')) return;
+      if (isRaster) {
+        openLocalBrandDetails(icon);
+        return;
+      }
       void runWithLoadedSvg(icon, () => {
         copyFormattedCode(icon, state.activeFormat);
         card.classList.add('just-copied');
@@ -969,43 +1035,104 @@ function renderGrid() {
 
     // Checkbox toggle
     const checkBtn = card.querySelector('.icon-card-check');
-    checkBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      icon.selected = !icon.selected;
-      card.classList.toggle('selected', icon.selected);
-      updateSelectedCount();
-    });
+    if (checkBtn) {
+      checkBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        icon.selected = !icon.selected;
+        card.classList.toggle('selected', icon.selected);
+        updateSelectedCount();
+      });
+    }
 
     // Basket toggle trigger
     const basketBtn = card.querySelector('.basket-btn');
-    basketBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      if (isIconInBasket(icon)) {
-        toggleBasket(icon);
-      } else {
-        void runWithLoadedSvg(icon, () => toggleBasket(icon));
-      }
-    });
+    if (basketBtn) {
+      basketBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (isIconInBasket(icon)) {
+          toggleBasket(icon);
+        } else {
+          void runWithLoadedSvg(icon, () => toggleBasket(icon));
+        }
+      });
+    }
 
     // Inspect & Code modal trigger
     const inspectBtn = card.querySelector('.inspect-btn');
-    inspectBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      void runWithLoadedSvg(icon, () => openCodeModal(icon));
-    });
+    if (inspectBtn) {
+      inspectBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        void runWithLoadedSvg(icon, () => openCodeModal(icon));
+      });
+    }
 
     // Download SVG trigger
     const downloadBtn = card.querySelector('.download-btn');
-    downloadBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      void runWithLoadedSvg(icon, () => downloadSingleSvg(icon));
-    });
+    if (downloadBtn) {
+      downloadBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        void runWithLoadedSvg(icon, () => downloadSingleSvg(icon));
+      });
+    }
+
+    const localBrandInfoBtn = card.querySelector('.local-brand-info-btn');
+    if (localBrandInfoBtn) {
+      localBrandInfoBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openLocalBrandDetails(icon);
+      });
+    }
 
     fragment.appendChild(card);
   });
 
   gridContainer.appendChild(fragment);
   updateSelectedCount();
+}
+
+function openLocalBrandDetails(icon) {
+  if (!icon || icon.assetType !== 'raster' || !localBrandDialog) return;
+
+  localBrandDialogTitle.textContent = icon.shortName || icon.name || 'Local brand';
+  localBrandDialogTitle.lang = 'fa';
+  localBrandDialogImage.src = icon.previewUrl;
+  localBrandDialogImage.alt = icon.shortName || icon.name || 'Local brand logo';
+  localBrandDialogDescription.textContent = icon.description;
+  localBrandDialogDescription.lang = 'fa';
+  localBrandDialogPath.textContent = icon.repositoryPath;
+  localBrandDialogSource.href = icon.sourceUrl;
+  localBrandDialogWebsite.href = icon.websiteUrl;
+  localBrandDialogWebsite.textContent = new URL(icon.websiteUrl).hostname;
+  localBrandDialogDownload.href = icon.previewUrl;
+  localBrandDialogDownload.download = icon.fileName;
+
+  if (!localBrandDialog.open) localBrandDialog.showModal();
+}
+
+if (localBrandDialogCloseIcon) {
+  localBrandDialogCloseIcon.addEventListener('click', () => localBrandDialog.close());
+}
+
+if (localBrandDialogClose) {
+  localBrandDialogClose.addEventListener('click', () => localBrandDialog.close());
+}
+
+if (localBrandDialog) {
+  localBrandDialog.addEventListener('click', event => {
+    if (event.target === localBrandDialog) localBrandDialog.close();
+  });
+}
+
+if (libraryInfoMenu) {
+  document.addEventListener('click', event => {
+    if (libraryInfoMenu.open && !libraryInfoMenu.contains(event.target)) libraryInfoMenu.open = false;
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && libraryInfoMenu.open) {
+      libraryInfoMenu.open = false;
+      libraryInfoMenu.querySelector('summary')?.focus();
+    }
+  });
 }
 
 // Modify SVG stroke / fill color and size
@@ -1044,8 +1171,9 @@ function applySvgStyles(svgText, color, size) {
 // Update Selected Count Badge
 function updateSelectedCount() {
   const count = state.icons.filter(i => i.selected).length;
+  const selectableCount = state.icons.filter(i => i.assetType !== 'raster').length;
   state.selectedCount = count;
-  selectedCountText.textContent = `Selected: ${count} of ${state.icons.length} icons`;
+  selectedCountText.textContent = `Selected: ${count} of ${selectableCount} vector icons`;
 }
 
 // --- Action Listeners ---
@@ -1058,7 +1186,7 @@ presetSelect.addEventListener('change', () => {
 
   if (farsifyOptions) farsifyOptions.hidden = selectedPack !== 'farsify-logos';
   if (selectedPack === 'farsify-logos') {
-    loadFarsifyLogos(query);
+    loadIranianBrandLogos(query);
     return;
   }
 
@@ -1074,14 +1202,14 @@ presetSelect.addEventListener('change', () => {
 if (farsifyCategorySelect) {
   farsifyCategorySelect.addEventListener('change', () => {
     state.farsifyCategory = farsifyCategorySelect.value;
-    if (presetSelect.value === 'farsify-logos') loadFarsifyLogos(urlInput.value.trim());
+    if (presetSelect.value === 'farsify-logos') loadIranianBrandLogos(urlInput.value.trim());
   });
 }
 
 if (farsifyVariantSelect) {
   farsifyVariantSelect.addEventListener('change', () => {
     state.farsifyVariant = farsifyVariantSelect.value === 'mono' ? 'mono' : 'color';
-    if (presetSelect.value === 'farsify-logos') loadFarsifyLogos(urlInput.value.trim());
+    if (presetSelect.value === 'farsify-logos') loadIranianBrandLogos(urlInput.value.trim());
   });
 }
 
@@ -1797,7 +1925,9 @@ if (basketDownloadFileBtn) {
 }
 
 selectAllBtn.addEventListener('click', () => {
-  state.filteredIcons.forEach(i => i.selected = true);
+  state.filteredIcons.forEach(i => {
+    if (i.assetType !== 'raster') i.selected = true;
+  });
   renderGrid();
 });
 
@@ -1809,10 +1939,11 @@ deselectAllBtn.addEventListener('click', () => {
 // Copy Paths
 copyPathsBtn.addEventListener('click', async () => {
   const targetIcons = state.icons.filter(i => i.selected);
-  const items = targetIcons.length > 0 ? targetIcons : state.filteredIcons;
+  const items = (targetIcons.length > 0 ? targetIcons : state.filteredIcons)
+    .filter(icon => icon.assetType !== 'raster');
 
   if (items.length === 0) {
-    showToast('No icons available to copy paths', 'error');
+    showToast('No vector SVGs to copy paths from. Download the PNG directly from its card.', 'error');
     return;
   }
 
@@ -1836,10 +1967,11 @@ copyPathsBtn.addEventListener('click', async () => {
 // Download ZIP (Includes 100% of all loaded collection icons!)
 downloadZipBtn.addEventListener('click', async () => {
   const targetIcons = state.icons.filter(i => i.selected);
-  const items = targetIcons.length > 0 ? targetIcons : state.filteredIcons;
+  const items = (targetIcons.length > 0 ? targetIcons : state.filteredIcons)
+    .filter(icon => icon.assetType !== 'raster');
 
   if (items.length === 0) {
-    showToast('No icons available to download', 'error');
+    showToast('No vector SVGs to include. Download the PNG directly from its card.', 'error');
     return;
   }
 

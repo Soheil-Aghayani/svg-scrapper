@@ -1,0 +1,19 @@
+{
+  "updatedAt": "2026-12-02",
+  "brands": [
+    {
+      "slug": "mahoor-gallery",
+      "name": "ماهور گالری",
+      "category": "local",
+      "categoryLabel": "افزوده‌های محلی",
+      "assetType": "raster",
+      "format": "PNG",
+      "fileName": "mahoor-gallery.png",
+      "assetPath": "./brands/mahoor-gallery.png",
+      "repositoryPath": "public/brands/mahoor-gallery.png",
+      "sourceUrl": "https://mahoorgalllery.ir/wp-content/uploads/2024/11/cropped-logo-asli-copy-1.png",
+      "websiteUrl": "https://mahoorgalllery.ir/",
+      "description": "لوگوی ذخیره‌شده از رسانهٔ وردپرس سایت ماهور گالری؛ فایل منبع موجود PNG است، نه SVG برداری."
+    }
+  ]
+}
