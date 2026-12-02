@@ -11,6 +11,7 @@ const state = {
   farsifyCatalog: null,
   farsifyVariant: 'color',
   farsifyCategory: 'all',
+  catalogRequestId: 0,
 };
 
 // DOM References
@@ -50,6 +51,33 @@ const localBrandDialogDownload = document.getElementById('localBrandDialogDownlo
 const localBrandDialogCloseIcon = document.getElementById('localBrandDialogCloseIcon');
 const localBrandDialogClose = document.getElementById('localBrandDialogClose');
 const FARSIFY_LOCAL_ASSET_BASE = './brands/farsify';
+let liveSearchTimer = null;
+
+function beginCatalogRequest() {
+  state.catalogRequestId += 1;
+  return state.catalogRequestId;
+}
+
+function isCurrentCatalogRequest(requestId) {
+  return requestId === state.catalogRequestId;
+}
+
+function cancelPendingLiveSearch() {
+  if (liveSearchTimer !== null) {
+    clearTimeout(liveSearchTimer);
+    liveSearchTimer = null;
+  }
+}
+
+function resetSearchResults() {
+  state.isLoading = false;
+  state.packName = '';
+  state.icons = [];
+  state.filteredIcons = [];
+  gridContainer.innerHTML = '<div class="state-container"><div class="state-title">Search the icon library</div><div class="state-desc">Type a keyword or choose a collection to see results.</div></div>';
+  statusText.textContent = 'Type a keyword or select a collection.';
+  updateSelectedCount();
+}
 
 function getLocalFarsifyLogoUrl(slug, variant) {
   return new URL(`${FARSIFY_LOCAL_ASSET_BASE}/${variant}/${encodeURIComponent(slug)}.svg`, document.baseURI).href;
@@ -469,7 +497,7 @@ async function loadIranianBrandCatalog() {
   return catalog;
 }
 
-async function loadIranianBrandLogos(query = '') {
+async function loadIranianBrandLogos(query = '', requestId = beginCatalogRequest()) {
   state.isLoading = true;
   state.packName = `farsify-${state.farsifyVariant}`;
   gridContainer.innerHTML = `
@@ -483,6 +511,7 @@ async function loadIranianBrandLogos(query = '') {
 
   try {
     const catalog = await loadIranianBrandCatalog();
+    if (!isCurrentCatalogRequest(requestId)) return;
     const normalizedQuery = normalizeSearchText(query);
     const previouslySelected = new Set(state.icons.filter(icon => icon.selected).map(icon => icon.slug));
     const categoryFilter = state.farsifyCategory;
@@ -531,6 +560,7 @@ async function loadIranianBrandLogos(query = '') {
     renderGrid();
     statusText.textContent = `Loaded ${icons.length} of ${logos.length} local Iranian brand marks (${catalog.logoCount} Farsify SVGs + ${localBrands.length} local additions).`;
   } catch (error) {
+    if (!isCurrentCatalogRequest(requestId)) return;
     state.isLoading = false;
     gridContainer.innerHTML = `
       <div class="state-container">
@@ -621,7 +651,7 @@ async function ensureIconsLoaded(icons, concurrency = 6) {
 }
 
 // Search Specifically Within a Single Collection Pack (e.g. 'arrow' inside 'lucide')
-async function fetchSearchInCollection(query, prefix) {
+async function fetchSearchInCollection(query, prefix, requestId = beginCatalogRequest()) {
   state.isLoading = true;
   state.packName = prefix;
   gridContainer.innerHTML = `
@@ -634,8 +664,10 @@ async function fetchSearchInCollection(query, prefix) {
 
   try {
     const res = await fetch(`https://api.iconify.design/search?query=${encodeURIComponent(query)}&prefix=${prefix}&limit=300`);
+    if (!isCurrentCatalogRequest(requestId)) return;
     if (!res.ok) throw new Error(`Search error ${res.status}`);
     const data = await res.json();
+    if (!isCurrentCatalogRequest(requestId)) return;
 
     const iconKeys = data.icons || [];
     if (iconKeys.length === 0) {
@@ -643,6 +675,7 @@ async function fetchSearchInCollection(query, prefix) {
     }
 
     const fetchedIcons = await fetchSvgBatch(iconKeys);
+    if (!isCurrentCatalogRequest(requestId)) return;
     if (fetchedIcons.length === 0) {
       throw new Error(`Could not download SVGs for '${query}' in '${prefix}'.`);
     }
@@ -655,6 +688,7 @@ async function fetchSearchInCollection(query, prefix) {
     renderGrid();
 
   } catch (err) {
+    if (!isCurrentCatalogRequest(requestId)) return;
     state.isLoading = false;
     gridContainer.innerHTML = `
       <div class="state-container">
@@ -667,7 +701,7 @@ async function fetchSearchInCollection(query, prefix) {
 }
 
 // Search 334k+ Icons Globally
-async function fetchSearchGlobal(query) {
+async function fetchSearchGlobal(query, requestId = beginCatalogRequest()) {
   state.isLoading = true;
   state.packName = `Search: "${query}"`;
   gridContainer.innerHTML = `
@@ -680,8 +714,10 @@ async function fetchSearchGlobal(query) {
 
   try {
     const res = await fetch(`https://api.iconify.design/search?query=${encodeURIComponent(query)}&limit=250`);
+    if (!isCurrentCatalogRequest(requestId)) return;
     if (!res.ok) throw new Error(`Search error ${res.status}`);
     const data = await res.json();
+    if (!isCurrentCatalogRequest(requestId)) return;
 
     const iconKeys = data.icons || [];
     if (iconKeys.length === 0) {
@@ -689,6 +725,7 @@ async function fetchSearchGlobal(query) {
     }
 
     const fetchedIcons = await fetchSvgBatch(iconKeys);
+    if (!isCurrentCatalogRequest(requestId)) return;
     if (fetchedIcons.length === 0) {
       throw new Error(`Could not fetch SVG files for search '${query}'.`);
     }
@@ -701,6 +738,7 @@ async function fetchSearchGlobal(query) {
     renderGrid();
 
   } catch (err) {
+    if (!isCurrentCatalogRequest(requestId)) return;
     state.isLoading = false;
     gridContainer.innerHTML = `
       <div class="state-container">
@@ -770,7 +808,7 @@ async function fetchSvgBatch(iconKeys, defaultPrefix = '') {
 }
 
 // Fetch ENTIRE Icon Pack Collection (NO 300 CAP! Loads 100% of collection icons)
-async function fetchCollection(prefix) {
+async function fetchCollection(prefix, requestId = beginCatalogRequest()) {
   if (!prefix) {
     showToast('Please enter a valid pack name or keyword', 'error');
     return;
@@ -793,8 +831,10 @@ async function fetchCollection(prefix) {
     // 1. Fetch complete collection index catalog
     try {
       const res = await fetch(`https://api.iconify.design/collection?prefix=${prefix}`);
+      if (!isCurrentCatalogRequest(requestId)) return;
       if (res.ok) {
         const data = await res.json();
+        if (!isCurrentCatalogRequest(requestId)) return;
         if (Array.isArray(data.uncategorized)) {
           iconNames.push(...data.uncategorized);
         }
@@ -806,11 +846,12 @@ async function fetchCollection(prefix) {
         iconNames = Array.from(new Set(iconNames));
       }
     } catch (e) {
+      if (!isCurrentCatalogRequest(requestId)) return;
       console.warn('Iconify API failed:', e);
     }
 
     if (iconNames.length === 0) {
-      return fetchSearchGlobal(prefix);
+      return fetchSearchGlobal(prefix, requestId);
     }
 
     statusText.textContent = `Found ${iconNames.length} icons in '${prefix}'. Downloading 100% of collection...`;
@@ -820,13 +861,16 @@ async function fetchCollection(prefix) {
     const BATCH_SIZE = 80;
 
     for (let i = 0; i < iconNames.length; i += BATCH_SIZE) {
+      if (!isCurrentCatalogRequest(requestId)) return;
       const batchNames = iconNames.slice(i, i + BATCH_SIZE);
       const url = `https://api.iconify.design/${prefix}.json?icons=${batchNames.join(',')}`;
 
       try {
         const res = await fetch(url);
+        if (!isCurrentCatalogRequest(requestId)) return;
         if (res.ok) {
           const json = await res.json();
+          if (!isCurrentCatalogRequest(requestId)) return;
           if (json.icons) {
             Object.keys(json.icons).forEach(name => {
               const data = json.icons[name];
@@ -846,12 +890,16 @@ async function fetchCollection(prefix) {
           }
         }
       } catch (e) {
+        if (!isCurrentCatalogRequest(requestId)) return;
         console.warn(`Bulk download error in ${prefix}:`, e);
       }
 
-      statusText.textContent = `Downloaded ${fetchedIcons.length} of ${iconNames.length} icons from '${prefix}'...`;
+      if (isCurrentCatalogRequest(requestId)) {
+        statusText.textContent = `Downloaded ${fetchedIcons.length} of ${iconNames.length} icons from '${prefix}'...`;
+      }
     }
 
+    if (!isCurrentCatalogRequest(requestId)) return;
     if (fetchedIcons.length === 0) {
       throw new Error(`Could not fetch SVG files for '${prefix}'.`);
     }
@@ -864,6 +912,7 @@ async function fetchCollection(prefix) {
     renderGrid();
 
   } catch (err) {
+    if (!isCurrentCatalogRequest(requestId)) return;
     state.isLoading = false;
     gridContainer.innerHTML = `
       <div class="state-container">
@@ -876,7 +925,7 @@ async function fetchCollection(prefix) {
 }
 
 // Router for Search & Load Buttons
-function handleSearchAndLoad() {
+function handleSearchAndLoad(requestId = beginCatalogRequest()) {
   const query = urlInput.value.trim();
   const selectedPack = presetSelect.value;
 
@@ -889,34 +938,34 @@ function handleSearchAndLoad() {
     if (farsifyOptions) farsifyOptions.hidden = false;
     presetSelect.value = 'farsify-logos';
     urlInput.value = parsed.slug;
-    return loadIranianBrandLogos(parsed.slug);
+    return loadIranianBrandLogos(parsed.slug, requestId);
   }
 
   if (selectedPack === 'farsify-logos') {
-    return loadIranianBrandLogos(query);
+    return loadIranianBrandLogos(query, requestId);
   }
 
   // 1. If input is an explicit allsvgicons.com URL:
   if (parsed.type === 'pack' && query.toLowerCase().includes('allsvgicons.com/pack/')) {
-    return fetchCollection(parsed.prefix);
+    return fetchCollection(parsed.prefix, requestId);
   }
 
   // 2. If user typed a search query AND selected a specific collection pack:
   if (query && selectedPack) {
-    return fetchSearchInCollection(query, selectedPack);
+    return fetchSearchInCollection(query, selectedPack, requestId);
   }
 
   // 3. If user typed a search query with NO collection selected (Global Search mode):
   if (query && !selectedPack) {
-    return fetchSearchGlobal(query);
+    return fetchSearchGlobal(query, requestId);
   }
 
   // 4. If user selected a collection from dropdown with NO text typed:
   if (selectedPack) {
-    return fetchCollection(selectedPack);
+    return fetchCollection(selectedPack, requestId);
   }
 
-  showToast('Please enter a search keyword or select an icon pack', 'error');
+  if (isCurrentCatalogRequest(requestId)) resetSearchResults();
 }
 
 // Render Grid Cards
@@ -1178,24 +1227,31 @@ function updateSelectedCount() {
 
 // --- Action Listeners ---
 
-loadBtn.addEventListener('click', handleSearchAndLoad);
+loadBtn.addEventListener('click', () => {
+  cancelPendingLiveSearch();
+  handleSearchAndLoad();
+});
 
 presetSelect.addEventListener('change', () => {
+  cancelPendingLiveSearch();
+  const requestId = beginCatalogRequest();
   const selectedPack = presetSelect.value;
   const query = urlInput.value.trim();
 
   if (farsifyOptions) farsifyOptions.hidden = selectedPack !== 'farsify-logos';
   if (selectedPack === 'farsify-logos') {
-    loadIranianBrandLogos(query);
+    loadIranianBrandLogos(query, requestId);
     return;
   }
 
   if (query && selectedPack) {
-    fetchSearchInCollection(query, selectedPack);
+    fetchSearchInCollection(query, selectedPack, requestId);
   } else if (selectedPack) {
-    fetchCollection(selectedPack);
+    fetchCollection(selectedPack, requestId);
   } else if (query) {
-    fetchSearchGlobal(query);
+    fetchSearchGlobal(query, requestId);
+  } else {
+    resetSearchResults();
   }
 });
 
@@ -1215,8 +1271,25 @@ if (farsifyVariantSelect) {
 
 urlInput.addEventListener('keydown', (e) => {
   if (e.key === 'Enter') {
+    cancelPendingLiveSearch();
     handleSearchAndLoad();
   }
+});
+
+urlInput.addEventListener('input', () => {
+  cancelPendingLiveSearch();
+  const requestId = beginCatalogRequest();
+  const query = urlInput.value.trim();
+
+  if (!query && !presetSelect.value) {
+    resetSearchResults();
+    return;
+  }
+
+  liveSearchTimer = setTimeout(() => {
+    liveSearchTimer = null;
+    handleSearchAndLoad(requestId);
+  }, 300);
 });
 
 filterInput.addEventListener('input', () => {
