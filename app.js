@@ -459,7 +459,7 @@ function extractPaths(svgText) {
 function normalizeSearchText(value) {
   return String(value || '')
     .normalize('NFKC')
-    .replace(/[\u200c\u200f\u0640\s]+/g, ' ')
+    .replace(/[\u200B-\u200F\u061C\u0640\s]+/g, '')
     .replace(/ك/g, 'ک')
     .replace(/ي/g, 'ی')
     .trim()
