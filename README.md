@@ -80,7 +80,7 @@ Search a word, pack, or source URL
      Preview -> shape -> copy or ship
 ```
 
-The browser and both command-line downloaders use the public Iconify API directly. Iranian-logo metadata, both Farsify SVG variants, and local additions such as Mahoor Gallery are stored in this repository. The Mahoor Gallery card uses a vector trace of the official PNG and keeps the original PNG as its source; brand profiles distinguish business category from catalog source. Farsify SVGs are read only when previewed or selected. Legacy AllSVGIcons pack and collection URLs are accepted only to resolve an Iconify collection prefix; no SVG downloads are sent to AllSVGIcons.
+The browser and both command-line downloaders use the public Iconify API directly. Iranian-logo metadata, both Farsify SVG variants, and local additions such as Mahoor Gallery are stored in this repository. The Mahoor Gallery card uses the official PNG; brand profiles distinguish business category from catalog source. Farsify SVGs are read only when previewed or selected. Legacy AllSVGIcons pack and collection URLs are accepted only to resolve an Iconify collection prefix; no SVG downloads are sent to AllSVGIcons.
 
 ## Run it locally
 
@@ -196,8 +196,8 @@ The visual language is deliberate: graphite surfaces, brushed-steel highlights, 
 - The header and logo detail controls use Solar linear icons by 480 Design, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - Catalogs and search results come from the public [Iconify API](https://iconify.design/docs/api/).
 - The browser, command-line tools, and MCP fetch SVGs from the [public Iconify API](https://iconify.design/docs/api/). Legacy AllSVGIcons URLs are treated only as collection-name aliases.
-- The browser and MCP read the local [Farsify Iranian-logo catalog](https://farsifyui.ir/logos) snapshot and local color and monochrome SVGs. `public/brands/farsify/manifest.json` records the source URL and SHA-256 for each file. The browser also indexes local additions from `public/brands/local-iranian-brands.json`; Mahoor Gallery has a traced SVG plus its original PNG source.
-- Farsify's [terms](https://farsifyui.ir/terms) state that brand logos belong to their owners and each brand's terms apply. The snapshot documentation does not claim a blanket license; check each brand's terms before redistribution. `public/brands/README.md` records the Mahoor Gallery source and vector-trace details.
+- The browser and MCP read the local [Farsify Iranian-logo catalog](https://farsifyui.ir/logos) snapshot and local color and monochrome SVGs. `public/brands/farsify/manifest.json` records the source URL and SHA-256 for each file. The browser also indexes local additions from `public/brands/local-iranian-brands.json`; Mahoor Gallery is stored as its original PNG.
+- Farsify's [terms](https://farsifyui.ir/terms) state that brand logos belong to their owners and each brand's terms apply. The snapshot documentation does not claim a blanket license; check each brand's terms before redistribution. `public/brands/README.md` records the Mahoor Gallery PNG source.
 - Icon collections can have different authors and licenses. Review the source collection license before redistributing downloaded assets.
 - SVG Scrapper is an independent utility and is not affiliated with Iconify or allsvgicons.com.
 - Be considerate of public APIs and source services. Avoid unnecessarily large or repeated downloads.
