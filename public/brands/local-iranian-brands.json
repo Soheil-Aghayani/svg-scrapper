@@ -11,11 +11,13 @@
       "format": "SVG",
       "fileName": "mahoor-gallery.svg",
       "assetPath": "./brands/local/mahoor-gallery.svg",
+      "previewAssetPath": "./brands/mahoor-gallery.png",
+      "previewAssetType": "raster",
       "repositoryPath": "public/brands/local/mahoor-gallery.svg",
       "sourceAssetPath": "public/brands/mahoor-gallery.png",
       "sourceUrl": "https://mahoorgalllery.ir/wp-content/uploads/2024/11/cropped-logo-asli-copy-1.png",
       "websiteUrl": "https://mahoorgalllery.ir/",
-      "description": "گالری نقره ماهور در حوزهٔ فروش نقره و زیورآلات فعالیت می‌کند. فایل SVG با ترسیم برداری از لوگوی رسمی PNG ساخته شده است.",
+      "description": "گالری نقره ماهور در حوزهٔ فروش نقره و زیورآلات فعالیت می‌کند. پیش‌نمایش از PNG رسمی است؛ SVG دانلودی ترسیم برداریِ تقریبی از همان لوگوست.",
       "rightsNote": "مالکیت نشان متعلق به گالری نقره ماهور است. فایل SVG موجود در این مخزن نسخهٔ ترسیم‌شده از لوگوی رسمی PNG است.",
       "searchTerms": ["نقره", "زیورآلات", "جواهرات", "گالری نقره"]
     }

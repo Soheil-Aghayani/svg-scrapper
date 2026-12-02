@@ -565,6 +565,7 @@ async function loadIranianBrandLogos(query = '', requestId = beginCatalogRequest
         const isRaster = logo.assetType === 'raster';
         const isLocal = logo.sourceType === 'local';
         const assetUrl = isRaster || isLocal ? new URL(logo.assetPath, document.baseURI).href : '';
+        const previewAssetUrl = logo.previewAssetPath ? new URL(logo.previewAssetPath, document.baseURI).href : assetUrl;
         const svgUrl = isRaster ? '' : isLocal ? assetUrl : getLocalFarsifyLogoUrl(logo.slug, state.farsifyVariant);
         return {
           name: logo.slug,
@@ -577,7 +578,8 @@ async function loadIranianBrandLogos(query = '', requestId = beginCatalogRequest
           variant: isRaster ? null : isLocal ? 'color' : state.farsifyVariant,
           assetType: logo.assetType,
           format: logo.format || 'SVG',
-          previewUrl: isRaster || isLocal ? assetUrl : '',
+          previewUrl: isRaster || isLocal ? previewAssetUrl : '',
+          previewAssetType: logo.previewAssetType || (isRaster ? 'raster' : ''),
           svgUrl,
           fileName: logo.fileName || `${logo.slug}.${isRaster ? 'png' : 'svg'}`,
           repositoryPath: logo.repositoryPath || (isLocal ? '' : `public/brands/farsify/${state.farsifyVariant}/${logo.slug}.svg`),
@@ -1055,8 +1057,9 @@ function renderGrid() {
     const cardName = escapeHtml(icon.shortName || icon.name || 'Icon');
     const cardTitle = escapeHtml(icon.slug || icon.name || 'Icon');
     const previewUrl = icon.previewUrl || icon.svgUrl;
+    const isRasterPreview = isRaster || icon.previewAssetType === 'raster';
     const previewMarkup = previewUrl
-      ? `<img class="brand-svg-preview ${icon.variant === 'mono' ? 'is-mono' : ''} ${isRaster ? 'is-raster' : ''}" src="${escapeHtml(previewUrl)}" loading="lazy" decoding="async" alt="${cardName}" lang="fa" />`
+      ? `<img class="brand-svg-preview ${icon.variant === 'mono' ? 'is-mono' : ''} ${isRasterPreview ? 'is-raster' : ''}" src="${escapeHtml(previewUrl)}" loading="lazy" decoding="async" alt="${cardName}" lang="fa" />`
       : styledSvg;
     const inBasket = isIconInBasket(icon);
     const profileAction = hasBrandProfile ? brandProfileButtonMarkup(cardName) : '';
