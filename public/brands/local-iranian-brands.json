@@ -17,6 +17,21 @@
       "description": "گالری نقره ماهور در حوزهٔ فروش نقره و زیورآلات فعالیت می‌کند.",
       "rightsNote": "مالکیت نشان متعلق به گالری نقره ماهور است.",
       "searchTerms": ["نقره", "زیورآلات", "جواهرات", "گالری نقره"]
+    },
+    {
+      "slug": "torob-pay",
+      "name": "ترب‌پی",
+      "category": "gateway",
+      "categoryLabel": "درگاه پرداخت",
+      "sourceLabel": "افزودهٔ محلی",
+      "assetType": "svg",
+      "format": "SVG",
+      "fileName": "torob-pay.svg",
+      "assetPath": "./brands/torob-pay.svg",
+      "repositoryPath": "public/brands/torob-pay.svg",
+      "description": "نشانهٔ پرداخت اعتباری ترب.",
+      "rightsNote": "مالکیت نشان متعلق به ترب است؛ فایل SVG از سوی کاربر ارائه شده است.",
+      "searchTerms": ["ترب", "ترب پی", "ترب‌پی", "torob", "torob pay", "torobpay", "اعتبار", "پرداخت"]
     }
   ]
 }
