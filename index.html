@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SVG Scrapper | Search, Extract &amp; Download SVG Icons</title>
-  <meta name="description" content="Search 334k+ Iconify icons and 417 Iranian brand logos, preview and customize SVGs, copy path data, and download individual icons or ZIP bundles." />
+  <meta name="description" content="Search 334k+ Iconify icons and local Iranian brand logos, preview and customize SVGs, copy path data, and download individual icons or ZIP bundles." />
   <meta name="keywords" content="SVG icon downloader, SVG path extractor, Iconify icons, allsvgicons, SVG scraper, icon collections, SVG ZIP download" />
   <meta name="author" content="Soheil Aghayani" />
   <meta name="application-name" content="SVG Scrapper" />
@@ -91,9 +91,9 @@
         </div>
         <div class="library-info-stats">
           <div><strong>334k+</strong><span>Iconify icons</span></div>
-          <div><strong>418</strong><span>Iranian brand marks</span></div>
+          <div><strong id="iranianBrandCount">419</strong><span>Iranian brand marks</span></div>
         </div>
-        <p class="library-info-copy">The Iranian collection includes 417 Farsify SVG brands stored locally, plus the original PNG logo for Mahoor Gallery.</p>
+        <p class="library-info-copy" id="iranianBrandSources">The Iranian collection includes 417 Farsify SVG brands and 2 local additions, including Mahoor Gallery and Torob Pay.</p>
         <p class="library-info-copy">Brand marks remain with their owners. Review the relevant terms before redistribution.</p>
         <nav class="library-info-links" aria-label="Logo sources and terms">
           <a href="https://farsifyui.ir/logos" target="_blank" rel="noopener noreferrer">Farsify catalog</a>
@@ -126,7 +126,7 @@
         </div>
 
         <select id="presetSelect" class="preset-select" title="Select Collection Filter" aria-label="Select Collection Filter">
-          <option value="" selected>All 334k+ Icons (Global Search)</option>
+          <option value="" selected>Iconify Global Search (334k+)</option>
 
           <optgroup label="Popular Icon Sets">
             <option value="lucide">Lucide Icons (1,780)</option>
@@ -169,7 +169,7 @@
           </optgroup>
 
           <optgroup label="Iranian Brand Logos">
-            <option value="farsify-logos">Iranian Logos · Farsify (417) + Mahoor Gallery (1)</option>
+            <option value="farsify-logos">Iranian Logos · Farsify (417) + Local additions (2)</option>
           </optgroup>
 
           <optgroup label="Emojis & Gaming">

@@ -466,6 +466,52 @@ function normalizeSearchText(value) {
     .toLocaleLowerCase('fa');
 }
 
+function normalizeSearchTokens(value) {
+  return String(value || '')
+    .normalize('NFKC')
+    .toLocaleLowerCase('fa')
+    .replace(/[\u064B-\u065F\u0670]/g, '')
+    .replace(/[\u200B-\u200F\u061C\u0640]/g, ' ')
+    .replace(/ك/g, 'ک')
+    .replace(/[يى]/g, 'ی')
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+}
+
+function containsSearchTokenSequence(tokens, queryTokens) {
+  if (queryTokens.length > tokens.length) return false;
+  for (let start = 0; start <= tokens.length - queryTokens.length; start += 1) {
+    if (queryTokens.every((token, index) => tokens[start + index] === token)) return true;
+  }
+  return false;
+}
+
+function matchesIranianBrandSearch(logo, query, includeCategory = true) {
+  const queryTokens = normalizeSearchTokens(query);
+  if (!queryTokens.length) return true;
+
+  const searchFields = [logo.name, logo.slug, ...(logo.searchTerms || [])];
+  if (includeCategory) searchFields.push(logo.categoryLabel, logo.format);
+  const fieldTokens = searchFields.map(normalizeSearchTokens).filter(tokens => tokens.length);
+  if (fieldTokens.some(tokens => containsSearchTokenSequence(tokens, queryTokens))) return true;
+
+  const finalQueryToken = queryTokens[queryTokens.length - 1];
+  const minimumPrefixLength = queryTokens.length > 1 ? 2 : 4;
+  if (finalQueryToken.length < minimumPrefixLength) return false;
+
+  return fieldTokens.some(tokens => {
+    for (let start = 0; start <= tokens.length - queryTokens.length; start += 1) {
+      const previousTokensMatch = queryTokens.slice(0, -1)
+        .every((token, index) => tokens[start + index] === token);
+      const finalToken = tokens[start + queryTokens.length - 1];
+      if (previousTokensMatch && finalToken.startsWith(finalQueryToken)) return true;
+    }
+    return false;
+  });
+}
+
 function escapeHtml(value) {
   return String(value || '').replace(/[&<>"']/g, character => ({
     '&': '&amp;',
@@ -492,6 +538,19 @@ async function loadIranianBrandCatalog() {
   ]);
   if (!Array.isArray(catalog.logos) || !Array.isArray(catalog.categories) || !Array.isArray(localBrandCatalog.brands)) {
     throw new Error('Farsify catalog has an unexpected format.');
+  }
+
+  const localBrandCount = localBrandCatalog.brands.length;
+  const iranianBrandCount = catalog.logos.length + localBrandCount;
+  const iranianLogoOption = presetSelect.querySelector('option[value="farsify-logos"]');
+  const iranianBrandCountElement = document.getElementById('iranianBrandCount');
+  const iranianBrandSources = document.getElementById('iranianBrandSources');
+  if (iranianLogoOption) {
+    iranianLogoOption.textContent = `Iranian Logos · Farsify (${catalog.logos.length}) + Local additions (${localBrandCount})`;
+  }
+  if (iranianBrandCountElement) iranianBrandCountElement.textContent = iranianBrandCount.toLocaleString('en-US');
+  if (iranianBrandSources) {
+    iranianBrandSources.textContent = `The Iranian collection includes ${catalog.logos.length} Farsify SVG brands and ${localBrandCount} local additions.`;
   }
 
   catalog.localBrands = localBrandCatalog.brands;
@@ -538,7 +597,6 @@ async function loadIranianBrandLogos(query = '', requestId = beginCatalogRequest
   try {
     const catalog = await loadIranianBrandCatalog();
     if (!isCurrentCatalogRequest(requestId)) return;
-    const normalizedQuery = normalizeSearchText(query);
     const previouslySelected = new Set(state.icons.filter(icon => icon.selected).map(icon => icon.slug));
     const categoryFilter = state.farsifyCategory;
     const localBrands = catalog.localBrands.map(logo => ({ ...logo, sourceType: 'local' }));
@@ -555,11 +613,7 @@ async function loadIranianBrandLogos(query = '', requestId = beginCatalogRequest
     ];
     const icons = logos
       .filter(logo => categoryFilter === 'all' || logo.category === categoryFilter)
-      .filter(logo => {
-        if (!normalizedQuery) return true;
-        const searchableText = normalizeSearchText(`${logo.name} ${logo.slug} ${logo.categoryLabel} ${logo.format || ''} ${(logo.searchTerms || []).join(' ')}`);
-        return searchableText.includes(normalizedQuery);
-      })
+      .filter(logo => matchesIranianBrandSearch(logo, query))
       .sort((a, b) => a.name.localeCompare(b.name, 'fa'))
       .map(logo => {
         const isRaster = logo.assetType === 'raster';
@@ -761,6 +815,10 @@ async function fetchSearchGlobal(query, requestId = beginCatalogRequest()) {
 
     const iconKeys = data.icons || [];
     if (iconKeys.length === 0) {
+      const catalog = await loadIranianBrandCatalog();
+      if (!isCurrentCatalogRequest(requestId)) return;
+      const localBrandMatch = catalog.localBrands.some(logo => matchesIranianBrandSearch(logo, query, false));
+      if (localBrandMatch) return searchIranianLogosForQuery(query, requestId);
       throw new Error(`No icons found matching '${query}'.`);
     }
 
@@ -997,6 +1055,9 @@ function handleSearchAndLoad(requestId = beginCatalogRequest()) {
 
   // 3. If user typed a search query with NO collection selected (Global Search mode):
   if (query && !selectedPack) {
+    if (/\p{Script=Arabic}/u.test(query)) {
+      return searchIranianLogosForQuery(query, requestId);
+    }
     return fetchSearchGlobal(query, requestId);
   }
 
@@ -1006,6 +1067,14 @@ function handleSearchAndLoad(requestId = beginCatalogRequest()) {
   }
 
   if (isCurrentCatalogRequest(requestId)) resetSearchResults();
+}
+
+function searchIranianLogosForQuery(query, requestId) {
+  presetSelect.value = 'farsify-logos';
+  state.farsifyCategory = 'all';
+  if (farsifyCategorySelect) farsifyCategorySelect.value = 'all';
+  if (farsifyOptions) farsifyOptions.hidden = false;
+  return loadIranianBrandLogos(query, requestId);
 }
 
 function brandProfileButtonMarkup(cardName) {

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02",
+  "updatedAt": "2026-12-03",
   "brands": [
     {
       "slug": "mahoor-gallery",
@@ -31,7 +31,7 @@
       "repositoryPath": "public/brands/torob-pay.svg",
       "description": "نشانهٔ پرداخت اعتباری ترب.",
       "rightsNote": "مالکیت نشان متعلق به ترب است؛ فایل SVG از سوی کاربر ارائه شده است.",
-      "searchTerms": ["ترب", "ترب پی", "ترب‌پی", "torob", "torob pay", "torobpay", "اعتبار", "پرداخت"]
+      "searchTerms": ["ترب", "ترب پی", "ترب‌پی", "تربپی", "torob", "torob pay", "torobpay", "اعتبار", "پرداخت"]
     }
   ]
 }
