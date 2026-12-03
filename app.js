@@ -556,22 +556,17 @@ async function loadIranianBrandCatalog() {
   catalog.localBrands = localBrandCatalog.brands;
   state.farsifyCatalog = catalog;
   if (farsifyCategorySelect && farsifyCategorySelect.options.length <= 1) {
-    catalog.categories.forEach(category => {
-      const option = document.createElement('option');
-      option.value = category.id;
-      option.textContent = `${category.label} (${category.count})`;
-      option.lang = 'fa';
-      farsifyCategorySelect.appendChild(option);
-    });
-    const localCategoryCounts = new Map();
+    const categoryCounts = new Map(catalog.categories.map(category => [
+      category.id,
+      { label: category.label, count: Number(category.count) || 0 },
+    ]));
     localBrandCatalog.brands.forEach(brand => {
       if (!brand.category) return;
-      const current = localCategoryCounts.get(brand.category) || { label: brand.categoryLabel || brand.category, count: 0 };
+      const current = categoryCounts.get(brand.category) || { label: brand.categoryLabel || brand.category, count: 0 };
       current.count += 1;
-      localCategoryCounts.set(brand.category, current);
+      categoryCounts.set(brand.category, current);
     });
-    localCategoryCounts.forEach((category, id) => {
-      if ([...farsifyCategorySelect.options].some(option => option.value === id)) return;
+    categoryCounts.forEach((category, id) => {
       const option = document.createElement('option');
       option.value = id;
       option.textContent = `${category.label} (${category.count})`;
